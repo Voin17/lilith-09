@@ -104,7 +104,7 @@ var LZString=function(){var r=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZa
 		<div id="init-lacking"><p>Browser lacks capabilities required to play.</p><p>Upgrade or switch to another browser.</p></div>
 		<div id="init-loading"><div>Loading&hellip;</div></div>
 	</div>
-	<tw-storydata name="SCP-SLM-01 | Lilith 0.9" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="451b3c90-6253-493e-a2cf-bd6e45552a5e" options="" tags="" zoom="0.6" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* Общий фон и шрифт в стиле темного неонового терминала */
+	<tw-storydata name="SCP-SLM-01 | Lilith 0.9" startnode="3" creator="Twine" creator-version="2.12.1" format="SugarCube" format-version="2.37.3" ifid="451b3c90-6253-493e-a2cf-bd6e45552a5e" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">/* Общий фон и шрифт в стиле темного неонового терминала */
 body {
 	background-color: #0d0b14;
 	color: #e6e0f0;
@@ -1362,6 +1362,16 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 			&lt;&lt;/if&gt;&gt;
 		&lt;&lt;elseif $sub_loc is &quot;bar&quot; and ($location is &quot;Ночной клуб «Неон»&quot; or $location is &quot;Стриптиз-клуб «Бархат»&quot;)&gt;&gt;
 			&lt;&lt;set _img_base to &quot;sub_bar&quot;&gt;&gt;
+		&lt;&lt;elseif $sub_loc is &quot;library&quot; and $location is &quot;Кампус университета Св. Иуды&quot;&gt;&gt;
+			&lt;&lt;set _img_base to &quot;sub_library&quot;&gt;&gt;
+		&lt;&lt;elseif $sub_loc is &quot;chapel&quot; and $location is &quot;Женский монастырь Св. Клары&quot;&gt;&gt;
+			&lt;&lt;set _img_base to &quot;sub_chapel&quot;&gt;&gt;
+		&lt;&lt;elseif $sub_loc is &quot;office&quot; and $location is &quot;Госпиталь Св. Милосердия&quot;&gt;&gt;
+			&lt;&lt;set _img_base to &quot;sub_office&quot;&gt;&gt;
+		&lt;&lt;elseif $sub_loc is &quot;vip&quot; and $location is &quot;Ночной клуб «Неон»&quot;&gt;&gt;
+			&lt;&lt;set _img_base to &quot;sub_vip&quot;&gt;&gt;
+		&lt;&lt;elseif $sub_loc is &quot;backroom&quot; and ($location is &quot;Городская оранжерея&quot; or $location is &quot;Центральный парк Нью-Хейвена&quot;)&gt;&gt;
+			&lt;&lt;set _img_base to &quot;sub_backroom&quot;&gt;&gt;
 		&lt;&lt;/if&gt;&gt;
 	&lt;&lt;/if&gt;&gt;
 	&lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/bg/&#39; + _img_base + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/bg/&#39; + _img_base + &#39;.png\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/bg/&#39; + _img_base + &#39;.jpg\&#39;}else{this.style.display=\&#39;none\&#39;}&quot;&gt;&#39;&gt;&gt;
@@ -1645,7 +1655,8 @@ _cur.desc
 	&lt;&lt;set _next_h to ($time_period is 1 ? 12 : ($time_period is 2 ? 18 : 24))&gt;&gt;
 	&lt;&lt;set _next_lbl to ($time_period is 1 ? &quot;Дня (12:00)&quot; : ($time_period is 2 ? &quot;Вечера (18:00)&quot; : &quot;Полуночи (00:00)&quot;))&gt;&gt;
 * &lt;&lt;link `&quot;⏩ Отдохнуть в укрытии до &quot; + _next_lbl` &quot;Hub&quot;&gt;&gt;&lt;&lt;if $alcohol_burn and $seen_suu&gt;&gt;&lt;&lt;set $alcohol_burn to false&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if ($has_smartphone or $small_items.includes(&quot;Смартфон&quot;)) and $phone_battery &gt; 0&gt;&gt;&lt;&lt;set $phone_battery to Math.max(0, $phone_battery - 2)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $hosts.length &gt; 0&gt;&gt;&lt;&lt;set _hc to ($codependent.length &gt;= 3 ? 10 : 15); $eu to Math.max(0, $eu - ($hosts.length * _hc))&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($hosts.length * 15)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($hosts.length * 15)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 0&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($codependent.length * 10)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($codependent.length * 10)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 3&gt;&gt;&lt;&lt;set $scp_heat += (($codependent.length - 3) * 4)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $cash += ($has_resident_permit ? 25 : 15)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $is_prime and $scp_heat &gt; 0&gt;&gt;&lt;&lt;set $scp_heat to Math.max(0, $scp_heat - 6)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _next_h is 12 or _next_h is 24&gt;&gt;&lt;&lt;set _c2 to (($small_items.includes(&quot;Глушилка камер&quot;) and $jammer_on) ? 3 : 0) + ($seen_scp999 ? 2 : 0); $scp_heat to Math.max(0, $scp_heat - _c2)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _next_h is 24&gt;&gt;&lt;&lt;set $hour to 0; $time_turn to 0; $day += 1; $npc_used_today to []; $date_used_today to []; $forage_today to {}&gt;&gt;&lt;&lt;if $bank_deposit &gt; 0&gt;&gt;&lt;&lt;set $bank_deposit to Math.round($bank_deposit * 1.1)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $hour to _next_h; $time_turn to 0&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="5" name="LocationsDB" tags="" position="2600,475" size="100,100">&lt;&lt;set $loc_data to {
+&lt;&lt;/if&gt;&gt;
+</tw-passagedata><tw-passagedata pid="5" name="LocationsDB" tags="" position="2600,475" size="100,100">&lt;&lt;set $loc_data to {
 	&quot;Заброшенный викторианский особняк&quot;: {
 		desc: &quot;Заросший старый особняк на окраине с глухим забором и оранжереей-пристройкой. Идеальное тихое убежище для отдыха и хранения тайников.&quot;,
 		danger: &quot;Охранников нет, но по ночам вокруг бродят стаи бездомных собак.&quot;,
@@ -2638,6 +2649,7 @@ _cur.desc
 		&lt;&lt;if recall(&quot;mem_naomi&quot;)&gt;&gt;* [[🤎 Открыть Досье №05: Наоми Накано|AuthorDossierScene][$dossier_id to &quot;naomi&quot;; $dossier_is_new to false]]&lt;&lt;/if&gt;&gt;
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="17" name="BeachSwim" tags="" position="2725,725" size="100,100">!! 🏖️ Пляж Сансет: Кромка океана
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/beach_swim.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/beach_swim.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/beach_swim.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 Вы стоите у самой воды. Волны перекатываются по тёплому песку, а неподалёку на глубине плавают и смеются несколько девушек в купальниках.
 
@@ -2658,8 +2670,8 @@ _cur.desc
 
 * &lt;&lt;link `&quot;🌊 Поплавать в океане и впитать бодрящую энергию стихии (+20 EU, но морская соль вызовет сухость кожи!)&quot;` &quot;Hub&quot;&gt;&gt;&lt;&lt;set $eu += 20; $salt_dryness to true; $time_turn += 1&gt;&gt;&lt;&lt;if $lingerie is &quot;None&quot;&gt;&gt;&lt;&lt;set $scp_heat += 5&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $beach_pile&gt;&gt;&lt;&lt;set $outfit to $beach_pile.outfit; $bag_type to $beach_pile.bag; $bag_outfits to $beach_pile.bo; $bag_lingerie to $beach_pile.bl; $small_items to $beach_pile.si; $backpack_water to $beach_pile.bw; $beach_pile to false&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
 * &lt;&lt;link `&quot;← Выйти на берег и забрать сложенные вещи&quot;` &quot;Hub&quot;&gt;&gt;&lt;&lt;if $beach_pile&gt;&gt;&lt;&lt;set $outfit to $beach_pile.outfit; $bag_type to $beach_pile.bag; $bag_outfits to $beach_pile.bo; $bag_lingerie to $beach_pile.bl; $small_items to $beach_pile.si; $backpack_water to $beach_pile.bw; $beach_pile to false&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
-&lt;&lt;/if&gt;&gt;
-</tw-passagedata><tw-passagedata pid="18" name="ClubDance" tags="" position="2725,850" size="100,100">!! 💃 Сцена стриптиз-клуба «Бархат»
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="18" name="ClubDance" tags="" position="2725,850" size="100,100">!! 💃 Сцена стриптиз-клуба «Бархат»
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/velvet_stage.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/velvet_stage.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/velvet_stage.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;set _wday to (($day - 1) % 7) + 1&gt;&gt;
 &lt;&lt;set _is_lora_off to (_wday is 1 or _wday is 2)&gt;&gt;
@@ -2680,6 +2692,7 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;
 &lt;&lt;/if&gt;&gt;
 * [[← Вернуться в зал клуба|Hub]]</tw-passagedata><tw-passagedata pid="19" name="FoundationRaid" tags="" position="2475,850" size="100,100">!! 🚨 ОБЛАВА ФОНДА SCP (МОГ Бета-7 «Шляпники»)
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/foundation_raid.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/foundation_raid.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/foundation_raid.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 &lt;&lt;if not $manual_music&gt;&gt;&lt;&lt;set $player_playing to false; $last_music_loc to &quot;&quot;&gt;&gt;&lt;&lt;run window.stopLilithTrack()&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;run window.playLilithSfx(&quot;audio/sfx/raid_siren.mp3&quot;, false)&gt;&gt;
 
@@ -3261,6 +3274,7 @@ _cur.desc
 &lt;&lt;else&gt;&gt;\
 * [[← Вернуться в игру|Hub]]
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="30" name="SymbiontEvent" tags="" position="2975,850" size="100,100">!! 🩺 Тревога по нейросети: Угроза обнаружения симбионта!
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/hospital_corridor.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/hospital_corridor.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/hospital_corridor.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;set _host_name to $hosts.random()&gt;&gt;\
 &lt;&lt;set _escape_loc to (not $beacons.includes(&quot;Госпиталь Св. Милосердия&quot;) ? &quot;Госпиталь Св. Милосердия&quot; : &quot;Тёплые подземные тоннели&quot;)&gt;&gt;\
@@ -3279,8 +3293,7 @@ _cur.desc
 
 * &lt;&lt;link `&quot;🚪 Приказать паразиту экстренно покинуть носительницу (0 EU — минус носитель, +10% тревоги от паники, но паразит сбежит и станет Маячком в «&quot; + _escape_loc + &quot;»)&quot;` &quot;Hub&quot;&gt;&gt;&lt;&lt;run $hosts.delete(_host_name)&gt;&gt;&lt;&lt;set $scp_heat += 10&gt;&gt;&lt;&lt;if not $beacons.includes(_escape_loc)&gt;&gt;&lt;&lt;run $beacons.push(_escape_loc)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
 
-* [[❌ Не вмешиваться (врачи обнаружат аномальную биомассу: -1 носитель, +25% тревоги Фонда SCP)|Hub][$hosts.delete(_host_name); $scp_heat += 25]]
-</tw-passagedata><tw-passagedata pid="31" name="SpecialEvents" tags="" position="2350,975" size="100,100">/* Дорожное событие при поездке на метро или автобусе */
+* [[❌ Не вмешиваться (врачи обнаружат аномальную биомассу: -1 носитель, +25% тревоги Фонда SCP)|Hub][$hosts.delete(_host_name); $scp_heat += 25]]</tw-passagedata><tw-passagedata pid="31" name="SpecialEvents" tags="" position="2350,975" size="100,100">/* Дорожное событие при поездке на метро или автобусе */
 &lt;&lt;if $transit_event&gt;&gt;
 	&lt;&lt;unset $transit_event&gt;&gt;
 	&lt;&lt;if random(1, 100) &lt;= 50&gt;&gt;
@@ -3385,6 +3398,7 @@ _cur.desc
 
 * [[Продолжить →|Hub]]
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="34" name="PoliceStation" tags="" position="2475,225" size="100,100">!! 🚓 Полицейский участок Нью-Хейвена (Комната ожидания)
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/police_station.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/police_station.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/police_station.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 &lt;&lt;if not $player_playing&gt;&gt;&lt;&lt;run window.playLilithSfx(&quot;audio/sfx/police.mp3&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if ndef $police_turns&gt;&gt;&lt;&lt;set $police_turns to 0&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -3484,6 +3498,7 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;
 &lt;/div&gt;
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="35" name="PoliceChase" tags="" position="2350,225" size="100,100">!! 👮 ПОГОНЯ ПОЛИЦИИ!
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/police_chase.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/police_chase.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/police_chase.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;set _athletics_b to (($courses and $courses.athletics &gt;= 5) ? 15 : 0)&gt;&gt;\
 &lt;&lt;set _bag_pen to (($bag_type is &quot;Спортивная сумка&quot; and not $seen_bob) ? -10 : 0)&gt;&gt;\
@@ -3567,6 +3582,7 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;
 
 * [[← Выбрать другую точку на карте|Travel]]</tw-passagedata><tw-passagedata pid="37" name="PrivateDate" tags="" position="2225,850" size="100,100">!! 💋 Приватный будуар: $date_partner
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/private_boudoir.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/private_boudoir.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/private_boudoir.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;if $player_playing and not $manual_music&gt;&gt;&lt;&lt;run window.setLilithVolume(null, true)&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if ndef $date_stance&gt;&gt;&lt;&lt;set $date_stance to &quot;active&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -3942,6 +3958,7 @@ _cur.desc
 
 ---
 * [[← Вернуться в инвентарь|ShopAndWardrobe]]</tw-passagedata><tw-passagedata pid="41" name="BeachSwimHunt" tags="" position="2225,350" size="100,100">!! 🌊 Морская охота (Мембрана уплотнена)
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/beach_swim.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/beach_swim.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/beach_swim.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;if ndef $sea_stage&gt;&gt;&lt;&lt;set $sea_stage to &quot;pick&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 
@@ -3991,8 +4008,7 @@ _cur.desc
 
 * [[🌊 Выследить ещё одну пловчиху в воде (пока уплотнение активно)|BeachSwimHunt][$sea_stage to &quot;pick&quot;; $sea_flirt_tried to false]]
 * [[🏖️ Выйти из океана на берег (1 ход)|Hub][$sea_stage to &quot;pick&quot;; $sea_flirt_tried to false]]
-&lt;&lt;/if&gt;&gt;\
-</tw-passagedata><tw-passagedata pid="42" name="MimicEnterCheck" tags="" position="2975,600" size="100,100">!! 🎭 Тотальная мимикрия при входе
+&lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="42" name="MimicEnterCheck" tags="" position="2975,600" size="100,100">!! 🎭 Тотальная мимикрия при входе
 
 Выберите, чей облик из считанных биосигнатур примет Лилит для проникновения:
 
@@ -4139,9 +4155,9 @@ _cur.desc
 &lt;&lt;if $unpc_name is &quot;Джина&quot; and $courses.athletics &lt; 5 and $course_day.athletics neq $day and $lilith_weight &gt;= 27.0&gt;&gt;\
 * [[🏃‍♀️ Пройти 2-часовую тренировку у Джины (4 хода, -1.5 кг массы → +15% к побегу)|UniqueNpcHub][$courses.athletics += 1; $course_day.athletics to $day; $lilith_weight to Math.round(($lilith_weight - 1.5) * 10) / 10; $time_turn += 4; $unpc_msg to &quot;Джина провела изнурительную 2-часовую тренировку по технике бега и прыжков!&quot;]]
 &lt;&lt;elseif $unpc_name is &quot;Лора&quot; and $courses.dance &lt; 5 and $course_day.dance neq $day and $lilith_weight &gt;= 27.0&gt;&gt;\
-* [[💃 Пройти 2-часовую репетицию пластики с Лорой (4 хода, -1.5 кг → +15% флирт + Наряд Примы + Парный танец)|UniqueNpcHub][$courses.dance += 1; $course_day.dance to $day; $lilith_weight to Math.round(($lilith_weight - 1.5) * 10) / 10; $time_turn += 4; if ($courses.dance &gt;= 5) { $outfit = &quot;Сценический наряд Примы&quot;; $unpc_msg = &quot;Курс завершён (5/5)! Лора дарит вам Сценический наряд Примы и открывает парный танец на шесте и работу в Красном Бархате!&quot; } else { $unpc_msg = &quot;Два часа у шеста с Лорой отточили вашу грацию и пластику!&quot; }]]
+* &lt;&lt;link &quot;💃 Пройти 2-часовую репетицию пластики с Лорой (4 хода, -1.5 кг → +15% флирт + Наряд Примы + Парный танец)&quot; &quot;UniqueNpcHub&quot;&gt;&gt;&lt;&lt;set $courses.dance += 1; $course_day.dance to $day; $lilith_weight to Math.round(($lilith_weight - 1.5) * 10) / 10; $time_turn += 4&gt;&gt;&lt;&lt;if $courses.dance &gt;= 5&gt;&gt;&lt;&lt;set $outfit to &quot;Сценический наряд Примы&quot;; $unpc_msg to &quot;Курс завершён (5/5)! Лора дарит вам Сценический наряд Примы и открывает парный танец на шесте и работу в Красном Бархате!&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $unpc_msg to &quot;Два часа у шеста с Лорой отточили вашу грацию и пластику!&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;elseif $unpc_name is &quot;Тереза&quot; and $courses.prayer &lt; 5 and $course_day.prayer neq $day&gt;&gt;\
-* [[🕯️ Провести 2-часовую духовную беседу с Сестрой Терезой (4 хода → +5% удачи + путь Сестры Милосердия)|UniqueNpcHub][$courses.prayer += 1; $course_day.prayer to $day; $time_turn += 4; if ($courses.prayer &gt;= 5) { $luck_bonus += 5; $unpc_msg = &quot;Курс завершён (5/5)! Вы постигли искусство тихого утешения (+5% к удаче и открыт мирный путь Сестры Милосердия)!&quot; } elseif ($courses.prayer === 1) { $unpc_msg = &quot;Два часа в тишине часовни с Терезой научили вас слышать чужую боль без осуждения (урок 1/5).&quot; } elseif ($courses.prayer === 2) { $unpc_msg = &quot;Тереза делилась старыми притчами о милосердии и внутреннем покое (урок 2/5).&quot; } elseif ($courses.prayer === 3) { $unpc_msg = &quot;Вы долго беседовали в полумраке нефа — между вами установилось редкое духовное доверие (урок 3/5).&quot; } else { $unpc_msg = &quot;Тереза благословила вас перед финальным занятием — ещё один шаг до полного постижения (урок 4/5).&quot; }]]
+* &lt;&lt;link &quot;🕯️ Провести 2-часовую духовную беседу с Сестрой Терезой (4 хода → +5% удачи + путь Сестры Милосердия)&quot; &quot;UniqueNpcHub&quot;&gt;&gt;&lt;&lt;set $courses.prayer += 1; $course_day.prayer to $day; $time_turn += 4&gt;&gt;&lt;&lt;if $courses.prayer &gt;= 5&gt;&gt;&lt;&lt;set $luck_bonus += 5; $unpc_msg to &quot;Курс завершён (5/5)! Вы постигли искусство тихого утешения (+5% к удаче и открыт мирный путь Сестры Милосердия)!&quot;&gt;&gt;&lt;&lt;elseif $courses.prayer is 1&gt;&gt;&lt;&lt;set $unpc_msg to &quot;Два часа в тишине часовни с Терезой научили вас слышать чужую боль без осуждения (урок 1/5).&quot;&gt;&gt;&lt;&lt;elseif $courses.prayer is 2&gt;&gt;&lt;&lt;set $unpc_msg to &quot;Тереза делилась старыми притчами о милосердии и внутреннем покое (урок 2/5).&quot;&gt;&gt;&lt;&lt;elseif $courses.prayer is 3&gt;&gt;&lt;&lt;set $unpc_msg to &quot;Вы долго беседовали в полумраке нефа — между вами установилось редкое духовное доверие (урок 3/5).&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $unpc_msg to &quot;Тереза благословила вас перед финальным занятием — ещё один шаг до полного постижения (урок 4/5).&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;elseif $unpc_name is &quot;Клара&quot; and $courses.psych &lt; 5 and $course_day.psych neq $day&gt;&gt;\
 * [[🧠 Пройти 2-часовой урок психологии у Доктора Клары (4 хода → +15% флирт + путь Доктора Лилит)|UniqueNpcHub][$courses.psych += 1; $course_day.psych to $day; $time_turn += 4; $unpc_msg to &quot;Доктор Клара два часа разбирала с вами методы вербального успокоения людей.&quot;]]
 &lt;&lt;elseif ($unpc_name is &quot;Мия&quot; or $unpc_name is &quot;Эмили&quot;) and $courses.pharma &lt; 5 and $course_day.pharma neq $day&gt;&gt;\
@@ -4206,6 +4222,7 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;
 * [[← Прервать уединение и вернуться|UniqueNpcHub]]
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="45" name="ThermalBath" tags="" position="2225,725" size="100,100">!! ♨️ Женские термы «Лотос»: Горячая купель
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/thermal_bath.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/thermal_bath.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/thermal_bath.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;if ndef $bath_stage&gt;&gt;&lt;&lt;set $bath_stage to &quot;enter&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 
@@ -4269,9 +4286,7 @@ _cur.desc
 &gt; Строгая гостья недовольно качает головой и идёт жаловаться на ресепшен (&#39;&#39;+10% тревоги SCP&#39;&#39;). Приходится быстро выйти из бассейна (&#39;&#39;+$bath_eu EU&#39;&#39;).
 * [[Покинуть купальню|Hub][$eu += $bath_eu; $scp_heat += 10; $bath_stage to &quot;enter&quot;]]
 	&lt;&lt;/if&gt;&gt;\
-&lt;&lt;/if&gt;&gt;\
-</tw-passagedata><tw-passagedata pid="46" name="ClubEntrance" tags="" position="2225,225" size="100,100">:: ClubEntrance {&quot;position&quot;:&quot;2225,225&quot;,&quot;size&quot;:&quot;100,100&quot;}
-!! 🪩 Ночной клуб «Неон»: Фейсконтроль у входа
+&lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="46" name="ClubEntrance" tags="" position="2225,225" size="100,100">!! 🪩 Ночной клуб «Неон»: Фейсконтроль у входа
 
 У неоновой вывески дежурят двое крепких охранников в чёрных костюмах. Из-за тяжёлых дверей доносятся глухие басы.
 
@@ -4308,8 +4323,8 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
 
-* [[← Отойти от входа на улицу|Hub]]
-</tw-passagedata><tw-passagedata pid="47" name="NeonDancefloor" tags="" position="2225,100" size="100,100">!! 🪩 Ночной клуб «Неон»: Неоновый танцпол
+* [[← Отойти от входа на улицу|Hub]]</tw-passagedata><tw-passagedata pid="47" name="NeonDancefloor" tags="" position="2225,100" size="100,100">!! 🪩 Ночной клуб «Неон»: Неоновый танцпол
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/neon_dancefloor.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/neon_dancefloor.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/neon_dancefloor.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;if ndef $club_stage&gt;&gt;&lt;&lt;set $club_stage to &quot;pick&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;if ndef $courses&gt;&gt;&lt;&lt;set $courses to {athletics: 0, dance: 0, prayer: 0, psych: 0, pharma: 0}&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -4378,8 +4393,7 @@ _cur.desc
 &lt;&lt;elseif $club_stage is &quot;bouncer_fail&quot;&gt;&gt;\
 &#39;&#39;🚨 Шум у танцпола!&#39;&#39; Музыка заглушила ваш крик, а в потасовке на вас пролили остатки крепкого напитка и подбежала охрана (&#39;&#39;+10% тревоги SCP&#39;&#39; и &#39;&#39;Ожог этанолом&#39;&#39;)!
 * [[Ускользнуть в уборную смывать спирт (забрав +$club_eu EU)|Hub][$eu += $club_eu; $scp_heat += 10; $alcohol_burn to true; $sub_loc to &quot;toilet&quot;; $club_stage to &quot;pick&quot;]]
-&lt;&lt;/if&gt;&gt;\
-</tw-passagedata><tw-passagedata pid="48" name="LockerSearch" tags="" position="2350,600" size="100,100">!! 🔍 Результат обыска: $location
+&lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="48" name="LockerSearch" tags="" position="2350,600" size="100,100">!! 🔍 Результат обыска: $location
 
 &lt;&lt;set _caught_chance to ($locker_risk || 25)&gt;&gt;
 &lt;&lt;set _max_o to ($bag_type is &quot;Рюкзак&quot; ? 2 : ($bag_type is &quot;Спортивная сумка&quot; ? 4 : 0))&gt;&gt;
@@ -4590,6 +4604,7 @@ _cur.desc
 
 * [[Проснуться и продолжить жизнь в Нью-Хейвене|Hub][$dream_ending to &quot;&quot;]]
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="51" name="ClubDanceGame" tags="" position="2600,850" size="100,100">!! 💃 &lt;&lt;if $dance_step &lt;= 5&gt;&gt;Выступление на сцене: Шаг $dance_step из 5&lt;&lt;elseif $dance_step is 6&gt;&gt;Финал выступления на сцене&lt;&lt;else&gt;&gt;Приватный танец в VIP-кабинке&lt;&lt;/if&gt;&gt;
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/velvet_stage.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/velvet_stage.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/velvet_stage.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;set _stage_bonus to ($outfit is &quot;Сценический наряд Примы&quot; ? 1.15 : (($outfit is &quot;Naked (None)&quot; or $lingerie is &quot;Кружевное бельё&quot; or $lingerie is &quot;Открытый купальник&quot;) ? 1.20 : 1.10))&gt;&gt;
 &lt;&lt;set _eu_outfit_b to ($outfit is &quot;Сценический наряд Примы&quot; ? 3 : ($outfit is &quot;Сценический наряд&quot; ? 2 : 1))&gt;&gt;
@@ -4863,18 +4878,28 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if recall(&quot;mem_nino&quot;)&gt;&gt;\
 * &lt;&lt;link &quot;💜 Static-P — It&#39;s Not Like I Like You (Досье Нино)&quot; &quot;Smartphone&quot;&gt;&gt;&lt;&lt;set $current_track to &quot;Static-P — It&#39;s Not Like I Like You&quot;; $player_playing to true; $manual_music to true&gt;&gt;&lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/nino_track.mp3&quot;, [&quot;audio/music/nino_track.mp3&quot;], false)&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+* //🔒 Памятная запись №01 (откроется после находки досье на Мансарде Автора)//
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if recall(&quot;mem_mutsumi&quot;)&gt;&gt;\
 * &lt;&lt;link &quot;🩵 Alekseev — Чувствую тебя душой (Досье Муцуми)&quot; &quot;Smartphone&quot;&gt;&gt;&lt;&lt;set $current_track to &quot;Alekseev — Чувствую тебя душой (2016)&quot;; $player_playing to true; $manual_music to true&gt;&gt;&lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/mutsumi_track.mp3&quot;, [&quot;audio/music/mutsumi_track.mp3&quot;], false)&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+* //🔒 Памятная запись №02 (откроется после находки досье на Мансарде Автора)//
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if recall(&quot;mem_nanami&quot;)&gt;&gt;\
 * &lt;&lt;link &quot;🧡 Duncan Laurence — Arcade (Досье Нанами)&quot; &quot;Smartphone&quot;&gt;&gt;&lt;&lt;set $current_track to &quot;Duncan Laurence — Arcade&quot;; $player_playing to true; $manual_music to true&gt;&gt;&lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/nanami_track.mp3&quot;, [&quot;audio/music/nanami_track.mp3&quot;], false)&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+* //🔒 Памятная запись №03 (откроется после находки досье на Мансарде Автора)//
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if recall(&quot;mem_hatimi&quot;)&gt;&gt;\
 * &lt;&lt;link &quot;💚 Город 312 — Останусь (Досье Хатими)&quot; &quot;Smartphone&quot;&gt;&gt;&lt;&lt;set $current_track to &quot;Город 312 — Останусь&quot;; $player_playing to true; $manual_music to true&gt;&gt;&lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/hatimi_track.mp3&quot;, [&quot;audio/music/hatimi_track.mp3&quot;], false)&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+* //🔒 Памятная запись №04 (откроется после находки досье на Мансарде Автора)//
 &lt;&lt;/if&gt;&gt;\
 &lt;&lt;if recall(&quot;mem_naomi&quot;)&gt;&gt;\
 * &lt;&lt;link &quot;🤎 Scorpions — Wind of Change (Досье Наоми)&quot; &quot;Smartphone&quot;&gt;&gt;&lt;&lt;set $current_track to &quot;Scorpions — Wind of Change&quot;; $player_playing to true; $manual_music to true&gt;&gt;&lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/naomi_track.mp3&quot;, [&quot;audio/music/naomi_track.mp3&quot;], false)&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;else&gt;&gt;\
+* //🔒 Памятная запись №05 (откроется после находки досье на Мансарде Автора)//
 &lt;&lt;/if&gt;&gt;\
 
 &#39;&#39;Магазин треков:&#39;&#39;

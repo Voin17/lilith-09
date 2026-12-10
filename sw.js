@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lilith-pwa-v09';
+const CACHE_NAME = 'lilith-pwa-v091';
 const CORE_ASSETS = [
   './',
   './index.html',
