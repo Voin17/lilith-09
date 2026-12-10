@@ -3388,7 +3388,7 @@ _cur.desc
 //Перед выходом вам выдали запасной комплект одежды из гуманитарного фонда («Повседневный наряд»).//
 	&lt;&lt;/if&gt;&gt;\
 
-* [[Спокойно выйти на улицы Нью-Хейвена|Hub][$police_turns to 0; $police_free to false; $bribe_tried to false; $rachel_failed to false; $location to &quot;Эко-кафе «Эдем»&quot;]]
+* [[Спокойно выйти на улицы Нью-Хейвена|Hub][$police_turns to 0; $police_free to false; $passport_tried to false; $bribe_tried to false; $rachel_failed to false; $slime_escape_tried to false; $force_escape_tried to false; $police_fail_msg to &quot;&quot;; $location to &quot;Эко-кафе «Эдем»&quot;]]
 
 &lt;&lt;elseif $rachel_charmed&gt;&gt;\
 &#39;&#39;💋 Офицер Рейчел под вашим контролем (0 EU):&#39;&#39;
@@ -3405,25 +3405,25 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;\
 //&lt;&lt;print $rachel_loot_msg&gt;&gt;//
 
-* [[Незаметно выйти через чёрный ход|Hub][$police_turns to 0; $rachel_charmed to false; $rachel_loot_given to false; $rachel_loot_msg to &quot;&quot;; $bribe_tried to false; $rachel_failed to false; $location to &quot;Эко-кафе «Эдем»&quot;]]
+* [[Незаметно выйти через чёрный ход|Hub][$police_turns to 0; $rachel_charmed to false; $rachel_loot_given to false; $rachel_loot_msg to &quot;&quot;; $passport_tried to false; $bribe_tried to false; $rachel_failed to false; $slime_escape_tried to false; $force_escape_tried to false; $police_fail_msg to &quot;&quot;; $location to &quot;Эко-кафе «Эдем»&quot;]]
 
 &lt;&lt;elseif $police_escape_slime&gt;&gt;\
 &#39;&#39;💧 Аморфный побег удался!&#39;&#39;
 Закрыв кабинку уборной, вы сбрасываете человеческую плотность, оставляя вещи на полу, и вязкой розовой лентой проскальзываете сквозь решётку вентиляции прямо в сырые коллекторы под городом!
 
-* [[Выбраться в «Тёплые подземные тоннели»|Hub][$police_turns to 0; $police_escape_slime to false; $bribe_tried to false; $rachel_failed to false; $location to &quot;Тёплые подземные тоннели&quot;]]
+* [[Выбраться в «Тёплые подземные тоннели»|Hub][$police_turns to 0; $police_escape_slime to false; $passport_tried to false; $bribe_tried to false; $rachel_failed to false; $slime_escape_tried to false; $force_escape_tried to false; $police_fail_msg to &quot;&quot;; $location to &quot;Тёплые подземные тоннели&quot;]]
 
 &lt;&lt;elseif $police_escape_force&gt;&gt;\
 &#39;&#39;⚡ Силовой прорыв!&#39;&#39;
 Молниеносный удар «Мышечным импульсом» укладывает конвоира на пол — вы выбиваете дверь чёрного хода и исчезаете в переулках со всеми своими вещами!
 
-* [[Скрыться в «Тёплые подземные тоннели»|Hub][$police_turns to 0; $police_escape_force to false; $bribe_tried to false; $rachel_failed to false; $location to &quot;Тёплые подземные тоннели&quot;]]
+* [[Скрыться в «Тёплые подземные тоннели»|Hub][$police_turns to 0; $police_escape_force to false; $passport_tried to false; $bribe_tried to false; $rachel_failed to false; $slime_escape_tried to false; $force_escape_tried to false; $police_fail_msg to &quot;&quot;; $location to &quot;Тёплые подземные тоннели&quot;]]
 
 &lt;&lt;elseif $police_turns &gt;= 4&gt;&gt;\
 &#39;&#39;🚨 ТРЕВОГА В ДЕЖУРНОЙ ЧАСТИ!&#39;&#39;
 Система выдала красное предупреждение: человек с такими биометрическими данными не числится ни в одном реестре, а аномальный перламутровый пигмент волос совпал с закрытой ориентировкой спецслужб! Сержант блокирует двери и вызывает спецгруппу (&#39;&#39;+40% тревоги Фонда SCP&#39;&#39;).
 
-* [[Срочно прорываться из участка|Hub][$police_turns to 0; $scp_heat += 40; $location to &quot;Тёплые подземные тоннели&quot;]]
+* [[Срочно прорываться из участка|Hub][$police_turns to 0; $scp_heat += 40; $passport_tried to false; $bribe_tried to false; $rachel_failed to false; $slime_escape_tried to false; $force_escape_tried to false; $police_fail_msg to &quot;&quot;; $location to &quot;Тёплые подземные тоннели&quot;]]
 
 &lt;&lt;else&gt;&gt;\
 Дежурный сержант вносит данные в компьютер и готовится снять отпечатки и проверить вас по федеральным базам граждан.
@@ -3433,28 +3433,44 @@ _cur.desc
 &gt; //⚠️ Вы находитесь в участке без одежды (на плечи накинуто тонкое дежурное одеяло).//
 	&lt;&lt;/if&gt;&gt;\
 
-	&lt;&lt;if $rachel_failed&gt;&gt;\
-&gt; //Сейчас на смене в отделении только мужчины-офицеры — позвать женщину не выйдет.//
-	&lt;&lt;/if&gt;&gt;\
-	&lt;&lt;if $bribe_tried and not $police_free&gt;&gt;\
-&gt; //⚠️ Сержант разозлился от попытки подкупа и пришил к делу рапорт о даче взятки (+15% тревоги)!//
+	&lt;&lt;if $police_fail_msg&gt;&gt;\
+&gt; &#39;&#39;⚠️ Неудача:&#39;&#39; $police_fail_msg
+		&lt;&lt;unset $police_fail_msg&gt;&gt;\
 	&lt;&lt;/if&gt;&gt;\
 
 &#39;&#39;Ваши действия в участке:&#39;&#39;
 
-	&lt;&lt;if $has_passport&gt;&gt;\
-* [[🪪 Предъявить Фальшивый паспорт и сыграть заблудившуюся гражданку (шанс 90% — отпустят с миром!)|PoliceStation][if (random(1, 100) &lt;= (90 + $luck_bonus)) { $police_free = true } else { $police_turns += 1 }]]
+&lt;div class=&quot;action-buttons&quot;&gt;
+	&lt;&lt;if $has_passport and not $passport_tried&gt;&gt;\
+* &lt;&lt;link `&quot;🪪 Предъявить Фальшивый паспорт и сыграть заблудившуюся гражданку (шанс &quot; + Math.min(95, 90 + $luck_bonus) + &quot;%)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;set $passport_tried to true&gt;&gt;&lt;&lt;if random(1, 100) &lt;= (90 + $luck_bonus)&gt;&gt;&lt;&lt;set $police_free to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $police_fail_msg to &quot;Сержант недоверчиво покрутил паспорт под ультрафиолетовой лампой и отложил его в сторону: «Бланк какой-то странный... Подожди-ка здесь, пробьём по базе!»&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;elseif $passport_tried&gt;&gt;\
+* //🪪 Паспорт уже вызвал подозрение у дежурного — повторно предъявить его нельзя.//
 	&lt;&lt;/if&gt;&gt;\
-	&lt;&lt;set _rachel_chance to ($time_period &lt;= 3 ? 70 : 45) + $luck_bonus&gt;&gt;\
-* &lt;&lt;link `&quot;👮‍♀️ Попросить поговорить с женщиной-офицером (шанс &quot; + Math.min(95, _rachel_chance) + &quot;% — бесплатный феромон при касании)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _rachel_chance&gt;&gt;&lt;&lt;set $rachel_charmed to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $rachel_failed to true&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;if not $rachel_failed&gt;&gt;\
+		&lt;&lt;set _rachel_chance to Math.min(95, ($time_period &lt;= 3 ? 70 : 45) + $luck_bonus)&gt;&gt;\
+* &lt;&lt;link `&quot;👮‍♀️ Попросить поговорить с женщиной-офицером (шанс &quot; + _rachel_chance + &quot;% — бесплатный феромон при касании)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _rachel_chance&gt;&gt;&lt;&lt;set $rachel_charmed to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $rachel_failed to true; $police_fail_msg to &quot;Дежурный буркнул, не отрываясь от монитора: «Женщин-офицеров сейчас на смене нет, сиди жди!»&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;else&gt;&gt;\
+* //👮‍♀️ На этой смене в отделении нет женщин-офицеров.//
+	&lt;&lt;/if&gt;&gt;\
 	&lt;&lt;if $cash &gt;= 25 and not $bribe_tried&gt;&gt;\
 		&lt;&lt;set _bribe_chance to Math.min(90, 65 + $luck_bonus)&gt;&gt;\
-* &lt;&lt;link `&quot;💵 Незаметно предложить дежурному наличные за закрытие дела (-$25, шанс &quot; + _bribe_chance + &quot;%)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;set $cash -= 25; $bribe_tried to true&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _bribe_chance&gt;&gt;&lt;&lt;set $police_free to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $scp_heat += 15&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+* &lt;&lt;link `&quot;💵 Незаметно предложить дежурному наличные за закрытие дела (-$25, шанс &quot; + _bribe_chance + &quot;%)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;set $cash -= 25; $bribe_tried to true&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _bribe_chance&gt;&gt;&lt;&lt;set $police_free to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $scp_heat += 15; $police_fail_msg to &quot;Сержант рявкнул на весь коридор: «Ты мне взятку суёшь?!» — он забрал купюры как вещдок и пришил к делу рапорт (+15% тревоги)!&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;elseif $bribe_tried&gt;&gt;\
+* //💵 Дежурный уже отказался от взятки и следит за вашими руками.//
 	&lt;&lt;/if&gt;&gt;\
-* [[💧 Попроситься в уборную и просочиться слизью в вентиляцию (шанс 85% — уйдёте в Тоннели, но вещи останутся в камере!)|PoliceStation][if (random(1, 100) &lt;= (85 + $luck_bonus)) { $outfit = &quot;Naked (None)&quot;; $lingerie = &quot;None&quot;; $bag_type = &quot;Нет&quot;; $bag_outfits = []; $bag_lingerie = []; $small_items = []; $backpack_water = &quot;&quot;; $police_escape_slime = true }]]
-	&lt;&lt;if $is_prime and $eu &gt;= 25&gt;&gt;\
-* [[⚡ «Мышечный импульс» (-25 EU — оглушить конвоира у чёрного хода и уйти со всеми вещами, шанс 80%, +20% тревоги)|PoliceStation][$eu -= 25; if (random(1, 100) &lt;= (80 + $luck_bonus)) { $police_escape_force = true; $scp_heat += 20 }]]
+	&lt;&lt;if not $slime_escape_tried&gt;&gt;\
+		&lt;&lt;set _slime_ch to Math.min(95, 85 + $luck_bonus)&gt;&gt;\
+* &lt;&lt;link `&quot;💧 Попроситься в уборную и просочиться слизью в вентиляцию (шанс &quot; + _slime_ch + &quot;% — уйдёте без вещей)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _slime_ch&gt;&gt;&lt;&lt;set $outfit to &quot;Naked (None)&quot;; $lingerie to &quot;None&quot;; $bag_type to &quot;Нет&quot;; $bag_outfits to []; $bag_lingerie to []; $small_items to []; $backpack_water to &quot;&quot;; $police_escape_slime to true&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $slime_escape_tried to true; $scp_heat += 10; $police_fail_msg to &quot;Конвоир заглянул в дверь уборной раньше, чем вы успели расплыться, и вернул вас на скамью под усиленный присмотр (+10% тревоги)!&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;else&gt;&gt;\
+* //💧 В уборную вас больше не пускают — у двери дежурит конвоир.//
 	&lt;&lt;/if&gt;&gt;\
+	&lt;&lt;if $is_prime and $eu &gt;= 25 and not $force_escape_tried&gt;&gt;\
+		&lt;&lt;set _force_ch to Math.min(95, 80 + $luck_bonus)&gt;&gt;\
+* &lt;&lt;link `&quot;⚡ «Мышечный импульс» (-25 EU — оглушить конвоира у чёрного хода и уйти с вещами, шанс &quot; + _force_ch + &quot;%, +20% тревоги)&quot;` &quot;PoliceStation&quot;&gt;&gt;&lt;&lt;set $eu -= 25&gt;&gt;&lt;&lt;if random(1, 100) &lt;= _force_ch&gt;&gt;&lt;&lt;set $police_escape_force to true; $scp_heat += 20&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $force_escape_tried to true; $scp_heat += 15; $police_fail_msg to &quot;Конвоир успел увернуться и заблокировал магнитный замок чёрного хода (+15% тревоги)!&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;elseif $force_escape_tried&gt;&gt;\
+* //⚡ Чёрный ход заблокирован на магнитный замок — прорваться там больше нельзя.//
+	&lt;&lt;/if&gt;&gt;\
+&lt;/div&gt;
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="35" name="PoliceChase" tags="" position="2350,225" size="100,100">!! 👮 ПОГОНЯ ПОЛИЦИИ!
 
 &lt;&lt;set _athletics_b to (($courses and $courses.athletics &gt;= 5) ? 15 : 0)&gt;&gt;\
