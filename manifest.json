@@ -1,0 +1,16 @@
+{
+  "name": "SCP-SLM-01 | Lilith 0.9",
+  "short_name": "Lilith 0.9",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d0b14",
+  "theme_color": "#ff4da6",
+  "icons": [
+    {
+      "src": "images/chars/lilith_adult.webp",
+      "sizes": "512x512",
+      "type": "image/webp"
+    }
+  ]
+}

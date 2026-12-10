@@ -1076,7 +1076,19 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 		document.head.appendChild(meta);
 	}
 })();
-</script><tw-passagedata pid="1" name="StoryInit" tags="" position="2475,350" size="100,100">/* Время: часы (0, 2, 4... 22) и счетчик ходов (1-4) */
+(function() {
+	if (!document.querySelector('link[rel="manifest"]')) {
+		var mLink = document.createElement('link');
+		mLink.rel = 'manifest';
+		mLink.href = './manifest.json';
+		document.head.appendChild(mLink);
+	}
+	if ('serviceWorker' in navigator) {
+		window.addEventListener('load', function() {
+			navigator.serviceWorker.register('./sw.js').catch(function() {});
+		});
+	}
+})();</script><tw-passagedata pid="1" name="StoryInit" tags="" position="2475,350" size="100,100">/* Время: часы (0, 2, 4... 22) и счетчик ходов (1-4) */
 &lt;&lt;set $hour to 8&gt;&gt;
 &lt;&lt;set $time_turn to 1&gt;&gt;
 &lt;&lt;set $day to 1&gt;&gt;
