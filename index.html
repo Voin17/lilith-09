@@ -4242,7 +4242,8 @@ _cur.desc
 * [[Покинуть купальню|Hub][$eu += $bath_eu; $scp_heat += 10; $bath_stage to &quot;enter&quot;]]
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
-</tw-passagedata><tw-passagedata pid="46" name="ClubEntrance" tags="" position="2225,225" size="100,100">!! 🪩 Ночной клуб «Неон»: Фейсконтроль у входа
+</tw-passagedata><tw-passagedata pid="46" name="ClubEntrance" tags="" position="2225,225" size="100,100">:: ClubEntrance {&quot;position&quot;:&quot;2225,225&quot;,&quot;size&quot;:&quot;100,100&quot;}
+!! 🪩 Ночной клуб «Неон»: Фейсконтроль у входа
 
 У неоновой вывески дежурят двое крепких охранников в чёрных костюмах. Из-за тяжёлых дверей доносятся глухие басы.
 
@@ -4266,16 +4267,16 @@ _cur.desc
 &gt; «Извини, красавица, у нас строгий вечерний дресс-код. В спортивном, повседневном или форме сюда нельзя — приходи в вечернем платье или сценическом наряде».
 
 &lt;&lt;else&gt;&gt;\
-&gt; &#39;&#39;✅ Дресс-код пройден ($outfit):&#39;&#39; Охранник одобрительно кивает. Стоимость входа для вашего образа: &#39;&#39;&lt;&lt;print (_entry_fee is 0 ? &quot;Бесплатно (VIP-статус Примы!)&quot; : _entry_fee + &quot; Cash&quot;)&gt;&gt;&#39;&#39;.
+&gt; &#39;&#39;✅ Дресс-код пройден ($outfit):&#39;&#39; Охранник одобрительно кивает. Стоимость входа для вашего образа: &#39;&#39;&lt;&lt;print (_entry_fee is 0 ? &quot;Бесплатно (VIP-статус Примы!)&quot; : &quot;$&quot; + _entry_fee)&gt;&gt;&#39;&#39;.
 
 	&lt;&lt;if _has_bulky or _has_taser&gt;&gt;\
 &gt; &#39;&#39;🎒 Проверка на входе:&#39;&#39; Внутрь нельзя проносить объёмные сумки (Рюкзак / Спортивную сумку) и средства самообороны (Электрошокер). Вы можете сдать их в бесплатную камеру хранения у охраны и забрать на выходе!
 	&lt;&lt;/if&gt;&gt;\
 
 	&lt;&lt;if $cash &gt;= _entry_fee&gt;&gt;\
-* &lt;&lt;link `&quot;🚪 Сдать лишнее в камеру хранения и войти в клуб (&quot; + (_entry_fee is 0 ? &quot;Бесплатно&quot; : &quot;-&quot; + _entry_fee + &quot; Cash&quot;) + &quot;)&quot;` &quot;Hub&quot;&gt;&gt;&lt;&lt;set $cash -= _entry_fee; $is_inside to true; $sub_loc to &quot;main&quot;&gt;&gt;&lt;&lt;if _has_bulky&gt;&gt;&lt;&lt;set $saved_bag_type to $bag_type; $saved_bag_outfits to $bag_outfits; $saved_bag_lingerie to $bag_lingerie; $saved_bw to $backpack_water; $bag_type to &quot;Нет&quot;; $bag_outfits to []; $bag_lingerie to []; $backpack_water to &quot;&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _has_taser&gt;&gt;&lt;&lt;run $small_items.delete(&quot;Электрошокер&quot;)&gt;&gt;&lt;&lt;set $saved_taser to true&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+* &lt;&lt;link `&quot;🚪 Сдать лишнее в камеру хранения и войти в клуб (&quot; + (_entry_fee is 0 ? &quot;Бесплатно&quot; : &quot;-$&quot; + _entry_fee) + &quot;)&quot;` &quot;Hub&quot;&gt;&gt;&lt;&lt;set $cash -= _entry_fee; $is_inside to true; $sub_loc to &quot;main&quot;&gt;&gt;&lt;&lt;if _has_bulky&gt;&gt;&lt;&lt;set $saved_bag_type to $bag_type; $saved_bag_outfits to $bag_outfits; $saved_bag_lingerie to $bag_lingerie; $saved_bw to $backpack_water; $bag_type to &quot;Нет&quot;; $bag_outfits to []; $bag_lingerie to []; $backpack_water to &quot;&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _has_taser&gt;&gt;&lt;&lt;run $small_items.delete(&quot;Электрошокер&quot;)&gt;&gt;&lt;&lt;set $saved_taser to true&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
 	&lt;&lt;else&gt;&gt;\
-&gt; Не хватает наличных на вход (нужно _entry_fee Cash).
+&gt; Не хватает наличных на вход (нужно $&lt;&lt;print _entry_fee&gt;&gt;).
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
 
