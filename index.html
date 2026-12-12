@@ -4111,8 +4111,8 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
 </tw-passagedata><tw-passagedata pid="43" name="UniqueNpcHub" tags="" position="2225,975" size="100,100">!! Встреча: $unpc_name
-&lt;&lt;set _npc_wide_map to {&quot;Клара&quot;: &quot;clara&quot;, &quot;Мия&quot;: &quot;mia&quot;}&gt;&gt;
-&lt;&lt;set _npc_img_map to {&quot;Тереза&quot;: &quot;teresa&quot;, &quot;Лора&quot;: &quot;lora&quot;, &quot;Джина&quot;: &quot;gina&quot;, &quot;Елена&quot;: &quot;elena&quot;, &quot;Хлоя&quot;: &quot;chloe&quot;, &quot;Виктория&quot;: &quot;victoria&quot;, &quot;Софи&quot;: &quot;sophie&quot;, &quot;Эмили&quot;: &quot;emily&quot;, &quot;Кейт&quot;: &quot;kate&quot;, &quot;Оливия&quot;: &quot;olivia&quot;}&gt;&gt;
+&lt;&lt;set _npc_wide_map to {&quot;Клара&quot;: &quot;clara&quot;, &quot;Мия&quot;: &quot;mia&quot;, &quot;Джина&quot;: &quot;gina&quot;, &quot;Виктория&quot;: &quot;victoria&quot;, &quot;Кейт&quot;: &quot;kate&quot;, &quot;Оливия&quot;: &quot;olivia&quot;}&gt;&gt;
+&lt;&lt;set _npc_img_map to {&quot;Тереза&quot;: &quot;teresa&quot;, &quot;Лора&quot;: &quot;lora&quot;, &quot;Елена&quot;: &quot;elena&quot;, &quot;Хлоя&quot;: &quot;chloe&quot;, &quot;Софи&quot;: &quot;sophie&quot;, &quot;Эмили&quot;: &quot;emily&quot;}&gt;&gt;
 &lt;&lt;if _npc_wide_map[$unpc_name]&gt;&gt;
 	&lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.png\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.jpg\&#39;}else{this.style.display=\&#39;none\&#39;}&quot;&gt;&#39;&gt;&gt;
 &lt;&lt;elseif _npc_img_map[$unpc_name]&gt;&gt;
@@ -5474,22 +5474,23 @@ _cur.desc
 &gt; Все пять памятных досье и мелодий клана собраны воедино. Эта отметка навсегда сохранится в вашей памяти даже после перезапуска игры.
 &lt;&lt;/if&gt;&gt;\
 
-* &lt;&lt;link &quot;← Убрать карточку и вернуться на Мансарду&quot; &quot;Hub&quot;&gt;&gt;&lt;&lt;set $manual_music to false; $player_playing to false; $last_music_loc to &quot;&quot;; $dossier_is_new to false&gt;&gt;&lt;&lt;run window.stopLilithTrack()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="KurumiScene" tags="" position="2350,1100" size="100,100">&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/kurumi_mansion.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/kurumi_mansion.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/kurumi_mansion.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
-!! 🕰️ Полночный зал: Тень у витража
+* &lt;&lt;link &quot;← Убрать карточку и вернуться на Мансарду&quot; &quot;Hub&quot;&gt;&gt;&lt;&lt;set $manual_music to false; $player_playing to false; $last_music_loc to &quot;&quot;; $dossier_is_new to false&gt;&gt;&lt;&lt;run window.stopLilithTrack()&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="62" name="KurumiScene" tags="" position="2350,1100" size="100,100">!! 🕰️ Полночный зал: Тень у витража
 
 &lt;&lt;if ndef $kurumi_step&gt;&gt;&lt;&lt;set $kurumi_step to &quot;intro&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;set $player_playing to true; $manual_music to true; $current_track to &quot;Date A Live — Kurumi&#39;s Theme&quot;&gt;&gt;\
 &lt;&lt;run window.stopLilithSfx(); window.playLilithTrack(&quot;audio/music/kurumi_theme.mp3&quot;, [&quot;audio/music/kurumi_theme.mp3&quot;], false)&gt;&gt;\
 
 &lt;&lt;if $kurumi_step is &quot;intro&quot;&gt;&gt;\
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/bg/mansion_in.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/bg/mansion_in.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/bg/mansion_in.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 &gt; Глубокой ночью в главном зале старого особняка тишина вдруг становится неестественно вязкой — даже шорох плюща за разбитыми витражами замирает, а в полумраке разносится мерное, едва уловимое тиканье невидимых шестерёнок.
 &gt;
-&gt; У высокого стрельчатого окна, спиной к вам, стоит незнакомка, задумчиво глядя на огни ночного Нью-Хейвена. На ней — сложное, многослойное готическое платье из чёрного и тёмно-бордового шёлка с кружевными оборками, а длинные тёмные волосы собраны в два асимметричных хвоста. От её силуэта не исходит привычного человеческого тепла, но ваша матрица улавливает вокруг неё пугающе плотную бездну, словно сам воздух за её спиной сгустился в живую тень.
+&gt; У высокого стрельчатого окна, спиной к вам, стоит незнакомка, задумчиво глядя на огни ночного Нью-Хейвена. На ней — сложное, многослойное готическое платье из чёрного и ало-бордового шёлка с кружевными оборками, а длинные тёмные волосы собраны в два асимметричных хвоста. От её силуэта не исходит привычного человеческого тепла, но ваша матрица улавливает вокруг неё пугающе плотную бездну, словно сам воздух за её спиной сгустился в живую тень.
 
 * [[🕯️ Спокойно окликнуть незнакомку из полумрака, не пытаясь приблизиться|KurumiScene][$kurumi_step to &quot;peace_1&quot;]]
 * [[💋 Бесшумно подкрасться сзади и попытаться коснуться её шеи|KurumiScene][$kurumi_step to &quot;attack_1&quot;]]
 
 &lt;&lt;elseif $kurumi_step is &quot;peace_1&quot;&gt;&gt;\
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/kurumi_mansion.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/kurumi_mansion.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/kurumi_mansion.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 &gt; Лилит не прячется и не использует контактный феромон — она просто делает спокойный шаг из полутени и негромко подаёт голос, обозначая своё присутствие.
 &gt;
 &gt; Незнакомка плавно поворачивает голову через плечо. В лунном свете видно её фарфорово-бледное лицо, вежливую полуулыбку и глаза разного цвета: один тёмно-рубиновый, а второй сияет золотым часовым циферблатом, стрелки которого медленно идут вспять.
@@ -5501,6 +5502,7 @@ _cur.desc
 * &lt;&lt;link &quot;...&quot; &quot;KurumiScene&quot;&gt;&gt;&lt;&lt;set $kurumi_step to &quot;peace_2&quot;&gt;&gt;&lt;&lt;run window.playLilithOneShot(&quot;audio/sfx/kurumi_yud.mp3&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;
 
 &lt;&lt;elseif $kurumi_step is &quot;peace_2&quot;&gt;&gt;\
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/kurumi_mansion.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/kurumi_mansion.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/kurumi_mansion.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 	&lt;&lt;set $seen_kurumi to true&gt;&gt;\
 	&lt;&lt;set $ach_kurumi_peace to true&gt;&gt;\
 	&lt;&lt;set $has_kurumi_track to true&gt;&gt;\
@@ -5529,6 +5531,7 @@ _cur.desc
 * &lt;&lt;link &quot;🚶‍♀️ Осмотреться в опустевшем зале&quot; &quot;Hub&quot;&gt;&gt;&lt;&lt;set $kurumi_step to undefined; $manual_music to false; $player_playing to false; $last_music_loc to &quot;&quot;&gt;&gt;&lt;&lt;run window.stopLilithTrack()&gt;&gt;&lt;&lt;/link&gt;&gt;
 
 &lt;&lt;elseif $kurumi_step is &quot;attack_1&quot;&gt;&gt;\
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/kurumi_ambush.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/kurumi_ambush.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/kurumi_ambush.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 &gt; Почуяв колоссальный резерв силы, Лилит решает не упускать такую добычу. Сбросив шум шагов до абсолютной тишины, она скользит по пыльному паркету за спину незнакомки, уже занося пальцы к её открытой шее...
 &gt;
 &gt; За полшага до цели тень под ногами девушки расползается чёрным озером! Из темноты бесшумно выныривают несколько точных двойников незнакомки с хищными алыми глазами и мёртвой хваткой перехватывают Лилит за ткань одежды, намертво фиксируя руки!
@@ -5538,6 +5541,7 @@ _cur.desc
 * &lt;&lt;link &quot;...&quot; &quot;KurumiScene&quot;&gt;&gt;&lt;&lt;set $kurumi_step to &quot;attack_2&quot;&gt;&gt;&lt;&lt;run window.playLilithOneShot(&quot;audio/sfx/kurumi_dalet.mp3&quot;)&gt;&gt;&lt;&lt;/link&gt;&gt;
 
 &lt;&lt;elseif $kurumi_step is &quot;attack_2&quot;&gt;&gt;\
+&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/kurumi_ambush.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/kurumi_ambush.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/kurumi_ambush.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 	&lt;&lt;set $seen_kurumi to true&gt;&gt;\
 	&lt;&lt;set $ach_kurumi_nightmare to true&gt;&gt;\
 	&lt;&lt;set $has_kurumi_track to true&gt;&gt;\
