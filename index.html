@@ -1206,7 +1206,17 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 	{id: &quot;shop11&quot;, title: &quot;Бесконечное лето — Улыбнись(7ДЛ Lost Alpha)&quot;, file: &quot;audio/music/shop11.mp3&quot;, source: &quot;shop&quot;, price: 25},
 	{id: &quot;shop12&quot;, title: &quot;Daoko — Tactic&quot;, file: &quot;audio/music/shop12.mp3&quot;, source: &quot;shop&quot;, price: 20},
 	{id: &quot;shop13&quot;, title: &quot;Rammstein — Deutschland&quot;, file: &quot;audio/music/shop13.mp3&quot;, source: &quot;shop&quot;, price: 25},
-	{id: &quot;shop14&quot;, title: &quot;Людвиг ван Бетховен — Ode to Joy (Symphony No. 9)&quot;, file: &quot;audio/music/shop14.mp3&quot;, source: &quot;shop&quot;, price: 20}
+	{id: &quot;shop14&quot;, title: &quot;Людвиг ван Бетховен — Ode to Joy (Symphony No. 9)&quot;, file: &quot;audio/music/shop14.mp3&quot;, source: &quot;shop&quot;, price: 20},
+	{id: &quot;beach3&quot;, title: &quot;Bob Marley &amp; The Wailers — Three Little Birds&quot;, file: &quot;audio/music/beach3.mp3&quot;, source: &quot;Пляж Сансет&quot;, price: 0},
+	{id: &quot;velvet4&quot;, title: &quot;Zivert — Beverly Hills&quot;, file: &quot;audio/music/velvet4.mp3&quot;, source: &quot;Стриптиз-клуб «Бархат»&quot;, price: 0},
+	{id: &quot;velvet5&quot;, title: &quot;Madonna — Hung Up&quot;, file: &quot;audio/music/velvet5.mp3&quot;, source: &quot;Стриптиз-клуб «Бархат»&quot;, price: 0},
+	{id: &quot;brothel3&quot;, title: &quot;Depeche Mode — Personal Jesus&quot;, file: &quot;audio/music/brothel3.mp3&quot;, source: &quot;Подпольный бордель «Красный Бархат»&quot;, price: 0},
+	{id: &quot;brothel4&quot;, title: &quot;George Michael — Careless Whisper&quot;, file: &quot;audio/music/brothel4.mp3&quot;, source: &quot;Подпольный бордель «Красный Бархат»&quot;, price: 0},
+	{id: &quot;shop15&quot;, title: &quot;Hitsujibungaku — More Than Words&quot;, file: &quot;audio/music/shop15.mp3&quot;, source: &quot;shop&quot;, price: 25},
+	{id: &quot;shop16&quot;, title: &quot;BAND-MAID — Choose Me&quot;, file: &quot;audio/music/shop16.mp3&quot;, source: &quot;shop&quot;, price: 25},
+	{id: &quot;shop17&quot;, title: &quot;Cö shu Nie — asphyxia&quot;, file: &quot;audio/music/shop17.mp3&quot;, source: &quot;shop&quot;, price: 25},
+	{id: &quot;shop18&quot;, title: &quot;Armin van Buuren — This Is What It Feels Like&quot;, file: &quot;audio/music/shop18.mp3&quot;, source: &quot;shop&quot;, price: 20},
+	{id: &quot;shop19&quot;, title: &quot;David Bowie — Starman&quot;, file: &quot;audio/music/shop19.mp3&quot;, source: &quot;shop&quot;, price: 20}
 ]&gt;&gt;
 &lt;&lt;set $unlocked_tracks to [&quot;menu&quot;]&gt;&gt;
 &lt;&lt;set $current_track to &quot;&quot;&gt;&gt;
@@ -1656,6 +1666,7 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;
 &lt;&lt;if $is_prime and ($has_smartphone or $small_items.includes(&quot;Смартфон&quot;)) and $phone_battery &gt; 0&gt;&gt;
 * [[📱 Открыть Смартфон (Такси, Банк, Плеер)|Smartphone]]
+&lt;&lt;/if&gt;&gt;
 &lt;&lt;if not $is_prime&gt;&gt;
 	&lt;&lt;if $swarm_count &lt; 25&gt;&gt;
 		&lt;&lt;if $eu &gt;= 100 and $slime_mass &gt;= 500&gt;&gt;
@@ -3314,7 +3325,7 @@ _cur.desc
 	&lt;div @class=&quot;&#39;ach-card &#39; + ($escaped_raid ? &#39;ach-unlocked&#39; : &#39;ach-locked&#39;)&quot;&gt;&lt;&lt;if $escaped_raid&gt;&gt;&lt;b&gt;✅ 🕵️ Призрак «Шляпников»&lt;/b&gt;&lt;span&gt;+10% к шансу ухода от любых облав.&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;b&gt;🔒 Призрак «Шляпников»&lt;/b&gt;&lt;span&gt;Уйдите из облавы МОГ Бета-7 при 100% тревоги.&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 	&lt;div @class=&quot;&#39;ach-card &#39; + ($ach_master_mimic ? &#39;ach-unlocked&#39; : &#39;ach-locked&#39;)&quot;&gt;&lt;&lt;if $ach_master_mimic&gt;&gt;&lt;b&gt;✅ 🎭 Мастер маскировки&lt;/b&gt;&lt;span&gt;Скидка -10 EU на Тотальную мимикрию.&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;b&gt;🔒 ???&lt;/b&gt;&lt;span&gt;Войдите в Ординаторскую/Кельи в форме и мимикрии&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 	&lt;div @class=&quot;&#39;ach-card &#39; + ($has_king_slime ? &#39;ach-unlocked&#39; : &#39;ach-locked&#39;)&quot;&gt;&lt;&lt;if $has_king_slime&gt;&gt;&lt;b&gt;✅ 👑 Игрушка Короля Слизи&lt;/b&gt;&lt;span&gt;Скидка -10 EU на Мимикрию и ключ к великому сну.&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;b&gt;🔒 ???&lt;/b&gt;&lt;span&gt;Редкая игрушка прячется в Особняке, Бутике или Отеле&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
-	&lt;div @class=&quot;&#39;ach-card &#39; + ($ach_meloman ? &#39;ach-unlocked&#39; : &#39;ach-locked&#39;)&quot;&gt;&lt;&lt;if $ach_meloman&gt;&gt;&lt;b&gt;✅ 🎧 Меломан&lt;/b&gt;&lt;span&gt;Собраны все 40 треков! Расход батареи снижен вдвое.&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;b&gt;🔒 Меломан ($unlocked_tracks.length / $music_db.length)&lt;/b&gt;&lt;span&gt;Соберите все треки в локациях, такси и магазине.&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
+	&lt;div @class=&quot;&#39;ach-card &#39; + ($ach_meloman ? &#39;ach-unlocked&#39; : &#39;ach-locked&#39;)&quot;&gt;&lt;&lt;if $ach_meloman&gt;&gt;&lt;b&gt;✅ 🎧 Меломан&lt;/b&gt;&lt;span&gt;Собраны все 50 треков! Расход батареи снижен вдвое.&lt;/span&gt;&lt;&lt;else&gt;&gt;&lt;b&gt;🔒 Меломан ($unlocked_tracks.length / $music_db.length)&lt;/b&gt;&lt;span&gt;Соберите все треки в локациях, такси и магазине.&lt;/span&gt;&lt;&lt;/if&gt;&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
 
@@ -4127,8 +4138,8 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/if&gt;&gt;\
 </tw-passagedata><tw-passagedata pid="43" name="UniqueNpcHub" tags="" position="2225,975" size="100,100">!! Встреча: $unpc_name
-&lt;&lt;set _npc_wide_map to {&quot;Клара&quot;: &quot;clara&quot;, &quot;Мия&quot;: &quot;mia&quot;, &quot;Джина&quot;: &quot;gina&quot;, &quot;Виктория&quot;: &quot;victoria&quot;, &quot;Кейт&quot;: &quot;kate&quot;, &quot;Оливия&quot;: &quot;olivia&quot;, &quot;Тереза&quot;: &quot;teresa&quot;, &quot;Лора&quot;: &quot;lora&quot;, &quot;Елена&quot;: &quot;elena&quot;, &quot;Хлоя&quot;: &quot;chloe&quot;, &quot;Софи&quot;: &quot;sophie&quot;, &quot;Эмили&quot;: &quot;emily&quot;}&gt;&gt;
-&lt;&lt;set _npc_img_map to {}&gt;&gt;
+&lt;&lt;set _npc_wide_map to {}&gt;&gt;
+&lt;&lt;set _npc_img_map to {&quot;Клара&quot;: &quot;clara&quot;, &quot;Мия&quot;: &quot;mia&quot;, &quot;Джина&quot;: &quot;gina&quot;, &quot;Виктория&quot;: &quot;victoria&quot;, &quot;Кейт&quot;: &quot;kate&quot;, &quot;Оливия&quot;: &quot;olivia&quot;, &quot;Тереза&quot;: &quot;teresa&quot;, &quot;Лора&quot;: &quot;lora&quot;, &quot;Елена&quot;: &quot;elena&quot;, &quot;Хлоя&quot;: &quot;chloe&quot;, &quot;Софи&quot;: &quot;sophie&quot;, &quot;Эмили&quot;: &quot;emily&quot;}&gt;&gt;
 &lt;&lt;if _npc_wide_map[$unpc_name]&gt;&gt;
 	&lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.png\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/chars/&#39; + _npc_wide_map[$unpc_name] + &#39;.jpg\&#39;}else{this.style.display=\&#39;none\&#39;}&quot;&gt;&#39;&gt;&gt;
 &lt;&lt;elseif _npc_img_map[$unpc_name]&gt;&gt;
@@ -4149,8 +4160,8 @@ _cur.desc
 
 &lt;&lt;if not $npc_met.includes($unpc_name)&gt;&gt;\
 	&lt;&lt;run $npc_met.push($unpc_name)&gt;&gt;\
-	&lt;&lt;if $unpc_name is &quot;Тереза&quot;&gt;&gt;\
-&gt; &#39;&#39;✨ Первая встреча (Сестра Тереза):&#39;&#39; В тишине утреннего коридора вы сталкиваетесь с молодой заместительницей настоятельницы. Строгий чёрный апостольник обрамляет её бледное, точёное лицо, а светлые глаза смотрят с непривычной для юного возраста глубиной и сдержанной строгостью. Едва ваши пальцы случайно касаются её запястья, Лилит ощущает под ледяной броней обета невероятно плотный, обжигающий поток сдерживаемых чувств — словно сжатую до предела пружину.
+		&lt;&lt;if $unpc_name is &quot;Тереза&quot;&gt;&gt;\
+&gt; &#39;&#39;✨ Первая встреча (Сестра Тереза):&#39;&#39; В утреннем свете сводчатой галереи вы сталкиваетесь с молодой заместительницей настоятельницы. Строгое чёрное послушническое платье с белым воротничком подчёркивает её хрупкую осанку, а светло-русые волосы уложены в аккуратную косу-корону, открывая бледное, точёное лицо и ясные голубые глаза. Едва ваши пальцы случайно касаются её запястья, Лилит ощущает под сдержанной тишиной обета невероятно плотный, обжигающий поток сдерживаемых чувств — словно сжатую до предела пружину.
 	&lt;&lt;elseif $unpc_name is &quot;Клара&quot;&gt;&gt;\
 &gt; &#39;&#39;✨ Первая встреча (Доктор Клара):&#39;&#39; Высокая, собранная блондинка в безупречно отглаженном белом халате поднимает на вас внимательный взгляд сквозь тонкую оправу очков. Она привыкла анализировать всё холодным рассудком, но стоило Лилит прикоснуться к её руке, как матрица уловила тонкий резонанс: за маской строгого врача скрывается острый, жадный до новых ощущений темперамент.
 	&lt;&lt;elseif $unpc_name is &quot;Мия&quot;&gt;&gt;\
@@ -4258,10 +4269,6 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;
 
 * [[← Завершить разговор|Hub][$unpc_intro_done to false]]</tw-passagedata><tw-passagedata pid="44" name="UniqueNpcDate" tags="" position="2975,975" size="100,100">!! Наедине: $unpc_name
-&lt;&lt;set _udate_map to {&quot;Тереза&quot;: &quot;udate_teresa&quot;, &quot;Клара&quot;: &quot;udate_clara&quot;, &quot;Мия&quot;: &quot;udate_mia&quot;, &quot;Лора&quot;: &quot;udate_lora&quot;, &quot;Джина&quot;: &quot;udate_gina&quot;, &quot;Елена&quot;: &quot;udate_elena&quot;, &quot;Хлоя&quot;: &quot;udate_chloe&quot;, &quot;Виктория&quot;: &quot;udate_victoria&quot;, &quot;Софи&quot;: &quot;udate_sophie&quot;, &quot;Эмили&quot;: &quot;udate_emily&quot;, &quot;Кейт&quot;: &quot;udate_kate&quot;, &quot;Оливия&quot;: &quot;udate_olivia&quot;}&gt;&gt;
-&lt;&lt;if _udate_map[$unpc_name]&gt;&gt;
-	&lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.png\&#39;}else{this.style.display=\&#39;none\&#39;}&quot;&gt;&#39;&gt;&gt;
-&lt;&lt;/if&gt;&gt;
 &lt;&lt;if $player_playing and not $manual_music&gt;&gt;&lt;&lt;run window.setLilithVolume(null, true)&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if not $udate_mode&gt;&gt;
@@ -4282,6 +4289,12 @@ _cur.desc
 * [[← Вернуться к разговору|UniqueNpcHub]]
 
 &lt;&lt;else&gt;&gt;
+&lt;&lt;if $prime_stage is 2&gt;&gt;
+	&lt;&lt;set _udate_map to {&quot;Тереза&quot;: &quot;udate_teresa&quot;, &quot;Клара&quot;: &quot;udate_clara&quot;, &quot;Мия&quot;: &quot;udate_mia&quot;, &quot;Лора&quot;: &quot;udate_lora&quot;, &quot;Джина&quot;: &quot;udate_gina&quot;, &quot;Елена&quot;: &quot;udate_elena&quot;, &quot;Хлоя&quot;: &quot;udate_chloe&quot;, &quot;Виктория&quot;: &quot;udate_victoria&quot;, &quot;Софи&quot;: &quot;udate_sophie&quot;, &quot;Эмили&quot;: &quot;udate_emily&quot;, &quot;Кейт&quot;: &quot;udate_kate&quot;, &quot;Оливия&quot;: &quot;udate_olivia&quot;}&gt;&gt;
+	&lt;&lt;if _udate_map[$unpc_name]&gt;&gt;
+		&lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _udate_map[$unpc_name] + &#39;.png\&#39;}else{this.style.display=\&#39;none\&#39;}&quot;&gt;&#39;&gt;&gt;
+	&lt;&lt;/if&gt;&gt;
+&lt;&lt;/if&gt;&gt;
 &gt; $udate_text
 
 * &#39;&#39;Шкала восторга ($unpc_name):&#39;&#39; &#39;&#39;$udate_arousal% / 100%&#39;&#39;
@@ -4301,10 +4314,13 @@ _cur.desc
 * &lt;&lt;link `&quot;✨ Чуткие, глубокие ласки руками и губами (+22% восторга, +&quot; + _ue2 + &quot; EU)&quot;` &quot;UniqueNpcDate&quot;&gt;&gt;&lt;&lt;set $udate_arousal to Math.min(100, $udate_arousal + 22); $udate_eu += _ue2; $udate_text to &quot;Не выдавая своей аморфной природы, вы удивительно тонко чувствуете каждое движение &quot; + $unpc_name + &quot;. Она замирает на мгновение и тихо стонет от накрывающей волны нежности.&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 		&lt;&lt;/if&gt;&gt;
 * &lt;&lt;link `&quot;💞 Позволить &quot; + $unpc_name + &quot; самой ласкать вас (+12% восторга, +&quot; + _ue3 + &quot; EU)&quot;` &quot;UniqueNpcDate&quot;&gt;&gt;&lt;&lt;set $udate_arousal to Math.min(100, $udate_arousal + 12); $udate_eu += _ue3; $udate_text to $unpc_name + &quot; с горящими глазами обнимает вас за талию и осыпает поцелуями, отдавая вам весь свой пыл.&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
-	&lt;&lt;else&gt;&gt;
+&lt;&lt;else&gt;&gt;
 &#39;&#39;🔥 $unpc_name НА ПИКЕ ВОСТОРГА (100%)!&#39;&#39;
 		&lt;&lt;set _u_fin to 25 * _umult&gt;&gt;
-* &lt;&lt;link `&quot;💥 Довести сцену до яркого финала (+&quot; + _u_fin + &quot; EU, 0% тревоги SCP)&quot;` &quot;UniqueNpcHub&quot;&gt;&gt;&lt;&lt;if ndef $unlocked_udates&gt;&gt;&lt;&lt;set $unlocked_udates to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_udates.includes($unpc_name)&gt;&gt;&lt;&lt;run $unlocked_udates.push($unpc_name)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;set $eu += ($udate_eu + _u_fin); $date_used_today.push($unpc_name); $npc_used_today.push($unpc_name); $unpc_msg to &quot;Бурное уединение с &quot; + $unpc_name + &quot; принесло вам +&quot; + ($udate_eu + _u_fin) + &quot; EU чистой энергии без малейшего риска (памятный кадр сохранён в Альбом воспоминаний)!&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;</tw-passagedata><tw-passagedata pid="45" name="ThermalBath" tags="" position="2225,725" size="100,100">!! ♨️ Женские термы «Лотос»: Горячая купель
+* &lt;&lt;link `&quot;💥 Довести сцену до яркого финала (+&quot; + _u_fin + &quot; EU, 0% тревоги SCP)&quot;` &quot;UniqueNpcHub&quot;&gt;&gt;&lt;&lt;if ndef $unlocked_udates&gt;&gt;&lt;&lt;set $unlocked_udates to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_udates.includes($unpc_name)&gt;&gt;&lt;&lt;run $unlocked_udates.push($unpc_name)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;set $eu += ($udate_eu + _u_fin); $date_used_today.push($unpc_name); $npc_used_today.push($unpc_name); $unpc_msg to &quot;Бурное уединение с &quot; + $unpc_name + &quot; принесло вам +&quot; + ($udate_eu + _u_fin) + &quot; EU чистой энергии без малейшего риска (памятный кадр сохранён в Альбом воспоминаний)!&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
+	&lt;&lt;/if&gt;&gt;
+* [[← Прервать уединение и вернуться|UniqueNpcHub]]
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="45" name="ThermalBath" tags="" position="2225,725" size="100,100">!! ♨️ Женские термы «Лотос»: Горячая купель
 &lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/thermal_bath.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=&#39;images/scenes/thermal_bath.png&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=&#39;images/scenes/thermal_bath.jpg&#39;}else{this.style.display=&#39;none&#39;}&quot;&gt;
 
 &lt;&lt;if ndef $bath_stage&gt;&gt;&lt;&lt;set $bath_stage to &quot;enter&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
@@ -4888,7 +4904,9 @@ _cur.desc
 &#39;&#39;Базовая коллекция артов:&#39;&#39;
 * [[💧 Базовая слизь в колбе|Smartphone][$phone_wall to &quot;slime_base.webp&quot;; $phone_msg to &quot;Обои установлены: Базовая слизь.&quot;]]
 * [[🎀 Юная Лилит под зонтом|Smartphone][$phone_wall to &quot;lilith_young.webp&quot;; $phone_msg to &quot;Обои установлены: Юная Лилит.&quot;]]
-* [[💗 Взрослая Лилит (Неоновый переулок)|Smartphone][$phone_wall to &quot;lilith_adult_wall.jpg&quot;; $phone_msg to &quot;Обои установлены: Взрослая Лилит.&quot;]]
+* [[🌼 Юная Лилит (Лёгкий сарафан у Особняка)|Smartphone][$phone_wall to &quot;lilith_sundress.jpg&quot;; $phone_msg to &quot;Обои установлены: Юная Лилит в сарафане.&quot;]]
+* [[📚 Юная Лилит (Школьная форма под сакурой)|Smartphone][$phone_wall to &quot;lilith_school.jpg&quot;; $phone_msg to &quot;Обои установлены: Юная Лилит в школьной форме.&quot;]]
+* [[💗 Взрослая Лилит (Неоновый переулок)|Smartphone][$phone_wall to &quot;lilith_adult_wall.png&quot;; $phone_msg to &quot;Обои установлены: Взрослая Лилит.&quot;]]
 * [[🌸 Рождение матрицы (Перламутровый кокон)|Smartphone][$phone_wall to &quot;41f4fbf553049ffb157efc1cd36e631b_high.webp&quot;; $phone_msg to &quot;Обои установлены: Рождение матрицы.&quot;]]
 * [[🍎 Хранитель Запретного Эдема|Smartphone][$phone_wall to &quot;6c0e8e672506b557a5e15b8e4e1f0669_high.webp&quot;; $phone_msg to &quot;Обои установлены: Хранитель Запретного Эдема.&quot;]]
 * [[🖤 Ночной охотник с клинком|Smartphone][$phone_wall to &quot;56c1cafb48b00423d6f57bcf8667ba65_high.webp&quot;; $phone_msg to &quot;Обои установлены: Ночной охотник.&quot;]]
