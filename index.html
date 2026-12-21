@@ -928,6 +928,33 @@ blockquote {
 	text-align: center !important;
 	border-radius: 6px !important;
 }
+.sidebar-exit {
+	margin-top: 10px;
+}
+
+.sidebar-exit a {
+	display: block;
+	width: 100%;
+	box-sizing: border-box;
+	background: linear-gradient(135deg, #231938, #191229);
+	border: 1px solid #593b7a;
+	border-radius: 6px;
+	padding: 8px 12px;
+	color: #f3e6ff;
+	font-size: 0.88rem;
+	font-weight: 600;
+	text-align: center;
+	text-transform: uppercase;
+	letter-spacing: 0.4px;
+	text-decoration: none;
+}
+
+.sidebar-exit a:hover {
+	background: linear-gradient(135deg, #ff4da6, #b3246b);
+	border-color: #ffffff;
+	color: #ffffff;
+	padding: 8px 12px;
+}
 </style><script role="script" id="twine-user-script" type="text/twine-javascript">/* Русификация системного интерфейса SugarCube */
 l10nStrings.savesTitle = "Сохранения";
 l10nStrings.savesDisallowed = "Сохранение в этой сцене недоступно.";
@@ -2521,8 +2548,14 @@ _cur.desc
 		&lt;&lt;if $is_inside&gt;&gt;&lt;&lt;set _sfx_muffled to true&gt;&gt;&lt;&lt;/if&gt;&gt;
 	&lt;&lt;elseif $location is &quot;Пляж Сансет&quot;&gt;&gt;
 		&lt;&lt;set _sfx_file to ($time_period &lt;= 2 ? &quot;audio/sfx/beach_day.mp3&quot; : &quot;audio/sfx/beach_night.mp3&quot;)&gt;&gt;
-	&lt;&lt;elseif $location is &quot;Фермерский рынок у гавани&quot; and $time_period &lt;= 2&gt;&gt;
-		&lt;&lt;set _sfx_file to &quot;audio/sfx/market.mp3&quot;&gt;&gt;
+		&lt;&lt;elseif $location is &quot;Фермерский рынок у гавани&quot;&gt;&gt;
+		&lt;&lt;if $time_period &lt;= 2&gt;&gt;
+			&lt;&lt;set _sfx_file to &quot;audio/sfx/market.mp3&quot;&gt;&gt;
+		&lt;&lt;elseif $time_period is 3&gt;&gt;
+			&lt;&lt;set _sfx_file to &quot;audio/sfx/forest_evening.mp3&quot;&gt;&gt;
+		&lt;&lt;else&gt;&gt;
+			&lt;&lt;set _sfx_file to &quot;audio/sfx/forest_night.mp3&quot;&gt;&gt;
+		&lt;&lt;/if&gt;&gt;
 	&lt;&lt;elseif ($location is &quot;Круглосуточный магазин «24/7»&quot; or $location is &quot;Аптека «ФармаПлюс»&quot;) and $is_inside&gt;&gt;
 		&lt;&lt;set _sfx_file to &quot;audio/sfx/store.mp3&quot;&gt;&gt;
 	&lt;&lt;elseif $location is &quot;Госпиталь Св. Милосердия&quot; and $is_inside&gt;&gt;
@@ -2566,7 +2599,7 @@ _cur.desc
 	&lt;&lt;set _f_count to ($forage_today[$location] || 0)&gt;&gt;
 	&lt;&lt;if _can_forage_here&gt;&gt;
 		&lt;&lt;if not $is_prime and $slime_mass &lt; 500&gt;&gt;
-			&lt;&lt;if _f_count &lt; 3&gt;&gt;
+			&lt;&lt;if _f_count &lt; 5&gt;&gt;
 * [[🌿 Поглотить растительную органику (+125 г массы для митоза)|ForageFood]]
 			&lt;&lt;else&gt;&gt;
 * //🌿 Здесь на сегодня вся доступная органика уже собрана (обновится в 00:00).//
@@ -2651,12 +2684,16 @@ _cur.desc
 &lt;&lt;if _can_evolve and $time_period &lt;= 3&gt;&gt;
 	&lt;&lt;set _next_h to ($time_period is 1 ? 12 : ($time_period is 2 ? 18 : 24))&gt;&gt;
 	&lt;&lt;set _next_lbl to ($time_period is 1 ? &quot;Дня (12:00)&quot; : ($time_period is 2 ? &quot;Вечера (18:00)&quot; : &quot;Полуночи (00:00)&quot;))&gt;&gt;
-* &lt;&lt;link `&quot;⏩ Отдохнуть в укрытии до &quot; + _next_lbl` &quot;Hub&quot;&gt;&gt;&lt;&lt;if $alcohol_burn and $seen_suu&gt;&gt;&lt;&lt;set $alcohol_burn to false&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if ($has_smartphone or $small_items.includes(&quot;Смартфон&quot;)) and $phone_battery &gt; 0&gt;&gt;&lt;&lt;set $phone_battery to Math.max(0, $phone_battery - 2)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $hosts.length &gt; 0&gt;&gt;&lt;&lt;set _hc to ($codependent.length &gt;= 3 ? 10 : 15); $eu to Math.max(0, $eu - ($hosts.length * _hc))&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($hosts.length * 15)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($hosts.length * 15)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 0&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($codependent.length * 10)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($codependent.length * 10)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 3&gt;&gt;&lt;&lt;set $scp_heat += (($codependent.length - 3) * 4)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $is_prime and $scp_heat &gt; 0&gt;&gt;&lt;&lt;set $scp_heat to Math.max(0, $scp_heat - 6)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _next_h is 12 or _next_h is 24&gt;&gt;&lt;&lt;set _c2 to (($small_items.includes(&quot;Глушилка камер&quot;) and $jammer_on) ? 3 : 0) + ($seen_scp999 ? 2 : 0); $scp_heat to Math.max(0, $scp_heat - _c2)&gt;&gt;&lt;&lt;/if&gt;&lt;&lt;if _next_h is 24&gt;&gt;&lt;&lt;set $hour to 0; $time_turn to 0&gt;&gt;&lt;&lt;include &quot;NewDayReset&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $hour to _next_h; $time_turn to 0&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="23" name="Hunt" tags="" position="2725,450" size="100,100">!! Поиск цели: $location
+* &lt;&lt;link `&quot;⏩ Отдохнуть в укрытии до &quot; + _next_lbl` &quot;Hub&quot;&gt;&gt;&lt;&lt;if $alcohol_burn and $seen_suu&gt;&gt;&lt;&lt;set $alcohol_burn to false&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if ($has_smartphone or $small_items.includes(&quot;Смартфон&quot;)) and $phone_battery &gt; 0&gt;&gt;&lt;&lt;set $phone_battery to Math.max(0, $phone_battery - 2)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $hosts.length &gt; 0&gt;&gt;&lt;&lt;set _hc to ($codependent.length &gt;= 3 ? 10 : 15); $eu to Math.max(0, $eu - ($hosts.length * _hc))&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($hosts.length * 15)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($hosts.length * 15)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 0&gt;&gt;&lt;&lt;if $has_bank_card&gt;&gt;&lt;&lt;set $bank_deposit to ($bank_deposit || 0) + ($codependent.length * 10)&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $cash += ($codependent.length * 10)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if $codependent.length &gt; 3&gt;&gt;&lt;&lt;set $scp_heat += (($codependent.length - 3) * 4)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $is_prime and $scp_heat &gt; 0&gt;&gt;&lt;&lt;set $scp_heat to Math.max(0, $scp_heat - 6)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _next_h is 12 or _next_h is 24&gt;&gt;&lt;&lt;set _c2 to (($small_items.includes(&quot;Глушилка камер&quot;) and $jammer_on) ? 3 : 0) + ($seen_scp999 ? 2 : 0); $scp_heat to Math.max(0, $scp_heat - _c2)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if _next_h is 24&gt;&gt;&lt;&lt;set $hour to 0; $time_turn to 0&gt;&gt;&lt;&lt;include &quot;NewDayReset&quot;&gt;&gt;&lt;&lt;else&gt;&gt;&lt;&lt;set $hour to _next_h; $time_turn to 0&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/link&gt;&gt;
+&lt;&lt;/if&gt;&gt;
+</tw-passagedata><tw-passagedata pid="23" name="Hunt" tags="" position="2725,450" size="100,100">!! Поиск цели: $location
 
 &lt;&lt;if ndef $sub_loc&gt;&gt;&lt;&lt;set $sub_loc to &quot;main&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;set _is_secluded to ($sub_loc is &quot;toilet&quot; or $sub_loc is &quot;locker&quot; or $sub_loc is &quot;backroom&quot; or $sub_loc is &quot;chapel&quot; or $sub_loc is &quot;vip&quot;)&gt;&gt;
-&lt;&lt;set _closed_hours to (not _is_secluded and (($time_period is 4 and ($location is &quot;Фермерский рынок у гавани&quot; or $location is &quot;Бутик «Silk &amp; Lace»&quot; or $location is &quot;Эко-кафе «Эдем»&quot; or $location is &quot;Кампус университета Св. Иуды&quot; or $location is &quot;Стадион и теннисные корты&quot; or $location is &quot;Городская оранжерея&quot;)) or ($time_period &lt;= 2 and ($location is &quot;Ночной клуб «Неон»&quot; or $location is &quot;Стриптиз-клуб «Бархат»&quot; or $location is &quot;Подпольный бордель «Красный Бархат»&quot;))))&gt;&gt;
+&lt;&lt;set _closed_hours to (($location is &quot;Фермерский рынок у гавани&quot; and $time_period &gt;= 3) or (not _is_secluded and (($time_period is 4 and ($location is &quot;Бутик «Silk &amp; Lace»&quot; or $location is &quot;Эко-кафе «Эдем»&quot; or $location is &quot;Кампус университета Св. Иуды&quot; or $location is &quot;Стадион и теннисные корты&quot; or $location is &quot;Городская оранжерея&quot;)) or ($time_period &lt;= 2 and ($location is &quot;Ночной клуб «Неон»&quot; or $location is &quot;Стриптиз-клуб «Бархат»&quot; or $location is &quot;Подпольный бордель «Красный Бархат»&quot;)))))&gt;&gt;
+
+
+&lt;&lt;set _closed_hours to (($location is &quot;Фермерский рынок у гавани&quot; and $time_period &gt;= 3) or (not _is_secluded and (($time_period is 4 and ($location is &quot;Бутик «Silk &amp; Lace»&quot; or $location is &quot;Эко-кафе «Эдем»&quot; or $location is &quot;Кампус университета Св. Иуды&quot; or $location is &quot;Стадион и теннисные корты&quot; or $location is &quot;Городская оранжерея&quot;)) or ($time_period &lt;= 2 and ($location is &quot;Ночной клуб «Неон»&quot; or $location is &quot;Стриптиз-клуб «Бархат»&quot; or $location is &quot;Подпольный бордель «Красный Бархат»&quot;)))))&gt;&gt;
 &lt;&lt;set _nobody_around to (not _is_secluded and not _closed_hours and random(1, 100) &lt;= 20)&gt;&gt;
 
 &lt;&lt;if _closed_hours&gt;&gt;
@@ -2666,6 +2703,7 @@ _cur.desc
 &lt;&lt;elseif _nobody_around&gt;&gt;
 &#39;&#39;🍃 Вокруг пока никого:&#39;&#39; Вы оглядываетесь по сторонам, но подходящих девушек поблизости сейчас нет.
 * [[Поискать внимательнее (осмотреться ещё раз)|Hunt]]
+
 * [[← Вернуться назад|Hub]]
 
 &lt;&lt;else&gt;&gt;
@@ -2951,9 +2989,11 @@ _cur.desc
 * [[Срочно скрыться с места происшествия|Hub][$scp_heat += 20; $climax_caught to false; $hunt_eu to 0]]
 
 &lt;&lt;elseif not $is_prime&gt;&gt;
+	&lt;&lt;set _slime_heat to ($is_hidden ? 2 : 5)&gt;&gt;
 &gt; &#39;&#39;💥 Контакт завершён:&#39;&#39; &#39;&#39;$last_target&#39;&#39; пережила волну восторга и мирно уснула.
-//(В форме базовой слизи одежда растворяется, а забирать наличные вы не можете.)//
-* [[Уползти в тень|Hub][$hunt_eu to 0]]
+//(В форме базовой слизи одежда растворяется, а забирать наличные вы не можете — пропажа вещей привлекает внимание: +_slime_heat% тревоги SCP.)//
+* [[Уползти в тень|Hub][$scp_heat += _slime_heat; $hunt_eu to 0]]
+
 
 &lt;&lt;elseif not $use_pheromone and not $flirt_sedated&gt;&gt;
 &gt; &#39;&#39;💎 Искренняя близость завершена:&#39;&#39; &#39;&#39;$last_target&#39;&#39; с румянцем прижимается к вам, переводя дыхание после бурных эмоций. Поскольку вы не использовали феромон, она в полном сознании — забирать её вещи сейчас нельзя, но вы можете уйти с чистой совестью или незаметно усыпить её седативом.
@@ -3090,11 +3130,14 @@ _cur.desc
 	&lt;&lt;/if&gt;&gt;
 
 * [[Завершить осмотр и вернуться в локацию|Hub][$loot_init to &quot;&quot;; $hunt_eu to 0; $flirt_sedated to false; $return_to_hunt to false]]
-&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="28" name="HuntStalkFail" tags="" position="2600,450" size="100,100">!! Слежка сорвалась: $last_target
-
+&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="28" name="HuntStalkFail" tags="" position="2600,450" size="100,100">&lt;&lt;if not $is_prime&gt;&gt;
+Вы слишком поторопились, вытекая из тени водостока — &#39;&#39;$last_target&#39;&#39; заметила влажный розовый след на асфальте, испуганно вскрикнула и бегом скрылась в толпе. Прохожие настороженно оглядываются (&#39;&#39;+5% тревоги SCP&#39;&#39;).
+&lt;&lt;else&gt;&gt;
 Вы слишком поторопились или наступили на хрустящий мусор — &#39;&#39;$last_target&#39;&#39; настороженно обернулась, ускорила шаг и быстро смешалась с толпой, скрывшись из виду. Окружающие бросили на вас подозрительный взгляд (&#39;&#39;+5% тревоги SCP&#39;&#39;).
+&lt;&lt;/if&gt;&gt;
 
-* [[Вернуться в локацию|Hub][$scp_heat += 5]]</tw-passagedata><tw-passagedata pid="29" name="HuntWait" tags="" position="2850,450" size="100,100">!! Слежка за целью: $last_target (Шаг $stalk_step из 3)
+* [[Вернуться в локацию|Hub][$scp_heat += 5]]
+</tw-passagedata><tw-passagedata pid="29" name="HuntWait" tags="" position="2850,450" size="100,100">!! Слежка за целью: $last_target (Шаг $stalk_step из 3)
 
 &lt;&lt;set _st_ch to ($stalk_step is 1 ? 85 : ($stalk_step is 2 ? 80 : 75))&gt;&gt;
 &lt;&lt;if $has_resident_permit&gt;&gt;&lt;&lt;set _st_ch to Math.min(95, _st_ch + 10)&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -5267,7 +5310,11 @@ _cur.desc
 &lt;&lt;for _k, _v range $stashes&gt;&gt;\
 	&lt;&lt;if _v and _v.outfits and (_v.outfits.length &gt; 0 or _v.lingerie.length &gt; 0 or _v.items.length &gt; 0)&gt;&gt;&lt;&lt;run _active_stashes.push(_k)&gt;&gt;&lt;&lt;/if&gt;&gt;\
 &lt;&lt;/for&gt;&gt;\
-&lt;&lt;if _active_stashes.length &gt; 0&gt;&gt;* &#39;&#39;Тайники:&#39;&#39; &lt;&lt;print _active_stashes.join(&quot;, &quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="53" name="StoryInit" tags="" position="2225,200" size="100,100">/* Время: часы (0, 2, 4... 22) и счетчик ходов (1-4) */
+&lt;&lt;if _active_stashes.length &gt; 0&gt;&gt;* &#39;&#39;Тайники:&#39;&#39; &lt;&lt;print _active_stashes.join(&quot;, &quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;
+---
+&lt;div class=&quot;sidebar-exit&quot;&gt;&lt;&lt;link &quot;🚪 Выйти в меню&quot; &quot;Start&quot;&gt;&gt;&lt;&lt;set $player_playing to false; $manual_music to false; $last_music_loc to &quot;&quot;&gt;&gt;&lt;&lt;run window.stopLilithTrack(); window.stopLilithSfx()&gt;&gt;&lt;&lt;/link&gt;&gt;&lt;/div&gt;
+
+</tw-passagedata><tw-passagedata pid="53" name="StoryInit" tags="" position="2225,200" size="100,100">/* Время: часы (0, 2, 4... 22) и счетчик ходов (1-4) */
 &lt;&lt;set $hour to 8&gt;&gt;
 &lt;&lt;set $time_turn to 1&gt;&gt;
 &lt;&lt;set $day to 1&gt;&gt;
