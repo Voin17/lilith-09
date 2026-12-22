@@ -1517,9 +1517,10 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 &lt;&lt;elseif $prime_stage is 1&gt;&gt;\
 * //🔞 Крепкие алкогольные напитки не продаются несовершеннолетним (нужна Взрослая стадия Лилит).//
 &lt;&lt;/if&gt;&gt;\
-&lt;&lt;if $is_prime and $clerk_is_female and not $npc_used_today.includes(&quot;Бармен&quot;)&gt;&gt;\
+&lt;&lt;if $is_prime and $clerk_is_female and not $npc_used_today.includes(&quot;Бармен&quot;) and $lilith_weight &lt; _w_cap_bar and $daily_mass_gain &lt; _daily_cap_bar&gt;&gt;\
 * &lt;&lt;link `&quot;💋 Очаровать девушку-бармена лёгким касанием и получить бесплатный тропический фреш (+0.5 кг, +8 EU)&quot;` &quot;BarAndAlcohol&quot;&gt;&gt;&lt;&lt;set $lilith_weight to Math.min(_w_cap_bar, Math.round(($lilith_weight + 0.5) * 10) / 10); $daily_mass_gain to Math.round(($daily_mass_gain + 0.5) * 10) / 10; $eu += 8; $npc_used_today.push(&quot;Бармен&quot;); $bar_msg to &quot;Очарованная барменша с улыбкой наливает вам большой стакан свежего смузи за счёт заведения!&quot;&gt;&gt;&lt;&lt;/link&gt;&gt;
 &lt;&lt;/if&gt;&gt;\
+
 
 
 * [[← Отойти от барной стойки|Hub]]</tw-passagedata><tw-passagedata pid="5" name="BeachSwim" tags="" position="2725,825" size="100,100">!! 🏖️ Пляж Сансет: Кромка океана
@@ -1551,6 +1552,7 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="6" name="BeachSwimHunt" tags="" position="2725,1325" size="100,100">!! 🌊 Морская охота (Мембрана уплотнена)
 &lt;&lt;set _sea_img to ($prime_stage is 2 ? &quot;hunt_beach_water&quot; : &quot;beach_swim&quot;)&gt;&gt;
 &lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _sea_img + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _sea_img + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _sea_img + &#39;.png\&#39;}else{this.src=\&#39;images/scenes/beach_swim.webp\&#39;}&quot;&gt;&#39;&gt;&gt;
+&lt;&lt;if $prime_stage is 2&gt;&gt;&lt;&lt;if ndef $unlocked_hunt_scenes&gt;&gt;&lt;&lt;set $unlocked_hunt_scenes to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_hunt_scenes.includes(&quot;hunt_beach_water&quot;)&gt;&gt;&lt;&lt;run $unlocked_hunt_scenes.push(&quot;hunt_beach_water&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if ndef $sea_stage&gt;&gt;&lt;&lt;set $sea_stage to &quot;pick&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 
@@ -1885,6 +1887,7 @@ $(document).on('click', '.loc-banner, .char-portrait', function() {
 * [[← Вернуться в зал клуба|Hub]]</tw-passagedata><tw-passagedata pid="12" name="ClubDanceGame" tags="" position="2600,950" size="100,100">!! 💃 &lt;&lt;if $dance_step &lt;= 5&gt;&gt;Выступление на сцене: Шаг $dance_step из 5&lt;&lt;elseif $dance_step is 6&gt;&gt;Финал выступления на сцене&lt;&lt;else&gt;&gt;Приватный танец в VIP-кабинке&lt;&lt;/if&gt;&gt;
 &lt;&lt;set _pole_img to ($dance_mode is &quot;mimic_lora&quot; ? &quot;club_pole_mirror&quot; : ($outfit is &quot;Сценический наряд Примы&quot; ? &quot;club_pole_prima&quot; : ($outfit is &quot;Сценический наряд&quot; ? &quot;club_pole_stage&quot; : &quot;velvet_stage&quot;)))&gt;&gt;
 &lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _pole_img + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _pole_img + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _pole_img + &#39;.png\&#39;}else{this.src=\&#39;images/scenes/velvet_stage.webp\&#39;}&quot;&gt;&#39;&gt;&gt;
+&lt;&lt;if _pole_img neq &quot;velvet_stage&quot;&gt;&gt;&lt;&lt;if ndef $unlocked_hunt_scenes&gt;&gt;&lt;&lt;set $unlocked_hunt_scenes to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_hunt_scenes.includes(_pole_img)&gt;&gt;&lt;&lt;run $unlocked_hunt_scenes.push(_pole_img)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;set _stage_bonus to ($outfit is &quot;Сценический наряд Примы&quot; ? 1.15 : (($outfit is &quot;Naked (None)&quot; or $lingerie is &quot;Кружевное бельё&quot; or $lingerie is &quot;Открытый купальник&quot;) ? 1.20 : 1.10))&gt;&gt;
 &lt;&lt;set _eu_outfit_b to ($outfit is &quot;Сценический наряд Примы&quot; ? 3 : ($outfit is &quot;Сценический наряд&quot; ? 2 : 1))&gt;&gt;
@@ -2930,7 +2933,7 @@ _cur.desc
 &lt;&lt;if ndef $hunt_weak_spot&gt;&gt;&lt;&lt;set $hunt_weak_spot to [&quot;kiss&quot;, &quot;deep&quot;].random()&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;set _hunt_img_id to &quot;&quot;&gt;&gt;
 &lt;&lt;if $prime_stage is 2 and $use_pheromone&gt;&gt;
-	&lt;&lt;set _is_in to (_is_building_loc and ($is_hidden or $sub_loc is &quot;backroom&quot; or $sub_loc is &quot;toilet&quot; or $sub_loc is &quot;locker&quot; or $sub_loc is &quot;vip&quot;))&gt;&gt;
+	&lt;&lt;set _is_in to (_is_building_loc and $is_inside and ($is_hidden or $sub_loc is &quot;backroom&quot; or $sub_loc is &quot;toilet&quot; or $sub_loc is &quot;locker&quot; or $sub_loc is &quot;vip&quot;))&gt;&gt;
 	&lt;&lt;if $mirror_mode &gt; 0&gt;&gt;
 		&lt;&lt;if $location is &quot;Пляж Сансет&quot;&gt;&gt;
 			&lt;&lt;set _hunt_img_id to &quot;hunt_beach_mirror_in&quot;&gt;&gt;
@@ -3198,7 +3201,7 @@ _cur.desc
 		&lt;&lt;if $lingerie is &quot;None&quot; or $bag_lingerie.length &lt; _max_l&gt;&gt;
 * &lt;&lt;link `&quot;👙 Забрать и сразу надеть «&quot; + $loot_lingerie + &quot;» (+&quot; + _lin_heat + &quot;% тревоги SCP)&quot;` &quot;HuntResult&quot;&gt;&gt;&lt;&lt;if $lingerie !== &quot;None&quot;&gt;&gt;&lt;&lt;run $bag_lingerie.push($lingerie)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;set $lingerie to $loot_lingerie; $loot_lin_taken to true; $scp_heat += _lin_heat&gt;&gt;&lt;&lt;/link&gt;&gt;
 		&lt;&lt;else&gt;&gt;
-* //👙 Нет свободного слота в сумке для «$lingerie» при смене белья.//
+* //👙 Нет свободного слота в сумке для «$loot_lingerie» при смене белья.//
 		&lt;&lt;/if&gt;&gt;
 		&lt;&lt;if $bag_lingerie.length &lt; _max_l&gt;&gt;
 * &lt;&lt;link `&quot;🎒 Убрать «&quot; + $loot_lingerie + &quot;» в сумку (+&quot; + _lin_heat + &quot;% тревоги SCP)&quot;` &quot;HuntResult&quot;&gt;&gt;&lt;&lt;run $bag_lingerie.push($loot_lingerie)&gt;&gt;&lt;&lt;set $loot_lin_taken to true; $scp_heat += _lin_heat&gt;&gt;&lt;&lt;/link&gt;&gt;
@@ -4285,6 +4288,7 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;\</tw-passagedata><tw-passagedata pid="41" name="PrivateDate" tags="" position="2225,950" size="100,100">!! 💋 Приватный будуар: $date_partner
 &lt;&lt;set _pdate_img to ($date_mode is &quot;hotel&quot; ? &quot;pdate_hotel&quot; : ($date_mode is &quot;brothel&quot; ? &quot;pdate_brothel&quot; : &quot;pdate_work&quot;))&gt;&gt;
 &lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _pdate_img + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _pdate_img + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _pdate_img + &#39;.png\&#39;}else{this.src=\&#39;images/scenes/private_boudoir.webp\&#39;}&quot;&gt;&#39;&gt;&gt;
+&lt;&lt;if ndef $unlocked_hunt_scenes&gt;&gt;&lt;&lt;set $unlocked_hunt_scenes to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_hunt_scenes.includes(_pdate_img)&gt;&gt;&lt;&lt;run $unlocked_hunt_scenes.push(_pdate_img)&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if $player_playing and not $manual_music&gt;&gt;&lt;&lt;run window.setLilithVolume(null, true)&gt;&gt;&lt;&lt;/if&gt;&gt;
 &lt;&lt;if ndef $date_stance&gt;&gt;&lt;&lt;set $date_stance to &quot;active&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;
@@ -4452,7 +4456,7 @@ _cur.desc
 &lt;/div&gt;
 
 &lt;&lt;if ndef $unlocked_hunt_scenes&gt;&gt;&lt;&lt;set $unlocked_hunt_scenes to []&gt;&gt;&lt;&lt;/if&gt;&gt;\
-&#39;&#39;Случайные встречи (феромон и зеркало): $unlocked_hunt_scenes.length / 21&#39;&#39;
+&#39;&#39;Случайные и особые встречи: $unlocked_hunt_scenes.length / 28&#39;&#39;
 
 &lt;&lt;set _hunt_gallery to [
 	{id: &quot;hunt_common_street&quot;, title: &quot;🌃 Обычная — улица (феромон)&quot;},
@@ -4475,7 +4479,14 @@ _cur.desc
 	{id: &quot;hunt_student_in&quot;, title: &quot;📚 Студентка — аудитория (феромон)&quot;},
 	{id: &quot;hunt_student_mirror_in&quot;, title: &quot;🪞 Студентка — аудитория (зеркало)&quot;},
 	{id: &quot;hunt_dancer_in&quot;, title: &quot;💃 Танцовщица — «Бархат» (феромон)&quot;},
-	{id: &quot;hunt_beach_mirror_in&quot;, title: &quot;🏖️ Пляж — кабинка (зеркало)&quot;}
+	{id: &quot;hunt_beach_mirror_in&quot;, title: &quot;🏖️ Пляж — кабинка (зеркало)&quot;},
+    {id: &quot;hunt_beach_water&quot;, title: &quot;🌊 Пляж — морская охота на глубине&quot;},
+	{id: &quot;bath_normal&quot;, title: &quot;♨️ Термы «Лотос» — горячая купель&quot;},
+	{id: &quot;club_pole_stage&quot;, title: &quot;💃 «Бархат» — танец на шесте (сценический наряд)&quot;},
+	{id: &quot;club_pole_prima&quot;, title: &quot;👑 «Бархат» — танец на шесте (наряд Примы)&quot;},
+	{id: &quot;club_pole_mirror&quot;, title: &quot;🪞 «Бархат» — танец на шесте (мимикрия Лоры)&quot;},
+	{id: &quot;pdate_hotel&quot;, title: &quot;🏨 Отель «Астория» — приватный визит&quot;},
+	{id: &quot;pdate_brothel&quot;, title: &quot;🥂 «Красный Бархат» — приватный будуар&quot;}
 ]&gt;&gt;\
 
 &lt;div class=&quot;ach-grid&quot;&gt;
@@ -5398,7 +5409,7 @@ _cur.desc
 			&lt;&lt;if _bag_names_st.includes(_st.outfits[_a]) and $bag_type is &quot;Нет&quot;&gt;&gt;
 * &lt;&lt;link `&quot;🎒 Взять «&quot; + _st.outfits[_a] + &quot;» из тайника в руки&quot;` &quot;StashMenu&quot;&gt;&gt;&lt;&lt;set _val to _st.outfits[_a]&gt;&gt;&lt;&lt;set $bag_type to _val&gt;&gt;&lt;&lt;run _st.outfits.deleteAt(_a)&gt;&gt;&lt;&lt;/link&gt;&gt;
 			&lt;&lt;elseif _st.outfits[_a] is &quot;Дамская сумочка&quot; and $small_items.length &lt; _max_s&gt;&gt;
-* &lt;&lt;link `&quot;👜 Забрать «Дамскую сумочку» в отделение текущей сумки&quot;` &quot;StashMenu&quot;&gt;&gt;&lt;&lt;run $small_items.push(&quot;Дамскую сумочку&quot;); _st.outfits.deleteAt(_a)&gt;&gt;&lt;&lt;/link&gt;&gt;
+* &lt;&lt;link `&quot;👜 Забрать «Дамскую сумочку» в отделение текущей сумки&quot;` &quot;StashMenu&quot;&gt;&gt;&lt;&lt;run $small_items.push(&quot;Дамская сумочка&quot;); _st.outfits.deleteAt(_a)&gt;&gt;&lt;&lt;/link&gt;&gt;
 			&lt;&lt;elseif $bag_outfits.length &lt; _max_o&gt;&gt;
 * &lt;&lt;link `&quot;📤 Забрать «&quot; + _st.outfits[_a] + &quot;» в сумку&quot;` &quot;StashMenu&quot;&gt;&gt;&lt;&lt;set _val to _st.outfits[_a]&gt;&gt;&lt;&lt;run $bag_outfits.push(_val); _st.outfits.deleteAt(_a)&gt;&gt;&lt;&lt;/link&gt;&gt;
 			&lt;&lt;else&gt;&gt;
@@ -5906,6 +5917,7 @@ _cur.desc
 &lt;&lt;/if&gt;&gt;</tw-passagedata><tw-passagedata pid="60" name="ThermalBath" tags="" position="2225,825" size="100,100">!! ♨️ Женские термы «Лотос»: Горячая купель
 &lt;&lt;set _bath_img to (($bath_stage is &quot;play&quot; and $prime_stage is 2) ? &quot;bath_normal&quot; : &quot;thermal_bath&quot;)&gt;&gt;
 &lt;&lt;print &#39;&lt;img class=&quot;loc-banner&quot; src=&quot;images/scenes/&#39; + _bath_img + &#39;.webp&quot; onerror=&quot;if(!this.dataset.t){this.dataset.t=1;this.src=\&#39;images/scenes/&#39; + _bath_img + &#39;.jpg\&#39;}else if(this.dataset.t==1){this.dataset.t=2;this.src=\&#39;images/scenes/&#39; + _bath_img + &#39;.png\&#39;}else{this.src=\&#39;images/scenes/thermal_bath.webp\&#39;}&quot;&gt;&#39;&gt;&gt;
+&lt;&lt;if _bath_img is &quot;bath_normal&quot;&gt;&gt;&lt;&lt;if ndef $unlocked_hunt_scenes&gt;&gt;&lt;&lt;set $unlocked_hunt_scenes to []&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;if not $unlocked_hunt_scenes.includes(&quot;bath_normal&quot;)&gt;&gt;&lt;&lt;run $unlocked_hunt_scenes.push(&quot;bath_normal&quot;)&gt;&gt;&lt;&lt;/if&gt;&gt;&lt;&lt;/if&gt;&gt;
 
 &lt;&lt;if ndef $bath_stage&gt;&gt;&lt;&lt;set $bath_stage to &quot;enter&quot;&gt;&gt;&lt;&lt;/if&gt;&gt;\
 
